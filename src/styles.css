@@ -423,3 +423,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 @media(max-width:420px){.neo-hero h1{font-size:39px}.neo-hero-actions{gap:8px}.neo-button{min-height:47px;padding:0 13px;gap:12px;font-size:8px}.neo-hero-scene{height:350px}.neo-window-copy strong{font-size:13px}.neo-scene-chip{font-size:5px}.neo-service-grid{grid-template-columns:1fr}.neo-service{min-height:180px}.neo-reason-grid{grid-template-columns:1fr}.neo-timeline{grid-template-columns:1fr 1fr}.neo-device-stage{min-height:270px}}
 @media(hover:none),(pointer:coarse){.neo-window{animation-duration:10s}.neo-project-visual:hover{transform:none}.neo-project-open{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}[data-reveal]{opacity:1;transform:none}}
+
+.neo-hero-scene{touch-action:pan-y}
+.neo-cursor{display:none}
+@media(hover:hover) and (pointer:fine){.neo-site,.neo-site a,.neo-site button{cursor:none}.neo-cursor{display:block;position:fixed;z-index:120;left:0;top:0;width:13px;height:13px;border:1px solid #a9d2ff;border-radius:50%;background:#438cff22;box-shadow:0 0 18px #438cff55;pointer-events:none;transform:translate(-50%,-50%);mix-blend-mode:screen;transition:width .2s,height .2s,background .2s}.neo-site:has(a:hover) .neo-cursor,.neo-site:has(button:hover) .neo-cursor{width:27px;height:27px;background:#438cff38}}
