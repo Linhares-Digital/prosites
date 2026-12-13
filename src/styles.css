@@ -100,3 +100,6 @@
 .preview-forno .preview-photo,.preview-bistro .preview-photo{object-position:center 55%}
 .preview-crown .preview-photo,.preview-barber .preview-photo{object-position:center 42%}
 @media(max-width:760px){.preview-art{min-height:125px}.preview-art .art-disc{width:45px;height:45px}.preview-art .art-card{width:50px;height:38px}}
+
+.demo-acai .generic-hero{background:radial-gradient(ellipse at 80% 48%,#713eaa66,transparent 48%),#160e20}.demo-acai .generic-orb{background:radial-gradient(circle at 30% 30%,#f5b4ed,#9a56c5 48%,#35124c 78%)}.demo-acai .generic-hero h1 span{color:#e7a5ff}
+.preview-acai .preview-photo{object-position:center 50%}
