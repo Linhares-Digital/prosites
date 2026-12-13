@@ -81,7 +81,10 @@
  .model-card:active .preview{transform:scale(1.045);border-color:#ff985e;box-shadow:0 20px 35px #000a,0 0 30px #ff6b2535}
  .model-card:active .preview-open{opacity:1;transform:none}
  .preview-open{opacity:1;width:36px;height:36px}
- .model-card:hover{transform:none;filter:none}
- .model-card:hover .preview{transform:none}
+ .model-card:not(:active):not(.touch-preview):hover{transform:none;filter:none}
+ .model-card:not(:active):not(.touch-preview):hover .preview{transform:none}
+ .model-card.touch-preview{z-index:4;transform:translateY(-5px) scale(1.025);filter:drop-shadow(0 22px 22px #0008)}
+ .model-card.touch-preview .preview{transform:scale(1.045);border-color:#ff985e;box-shadow:0 20px 35px #000a,0 0 30px #ff6b2535}
+ .model-card.touch-preview .preview-open{opacity:1;transform:none}
 }
 @media(prefers-reduced-motion:reduce){.preview-art .art-disc{animation:none}.model-card,.preview,.preview-open{transition:none!important}}
