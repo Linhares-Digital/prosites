@@ -24,7 +24,7 @@ const catalog = [
  {name:"Launch One",category:"Landing page",kind:"launch",description:"Uma página. Uma mensagem. Um próximo passo."},
 ];
 const products=[{name:"Margherita da Casa",detail:"Molho artesanal, mozzarella e manjericão",price:49},{name:"Nobre Calabresa",detail:"Calabresa defumada, cebola roxa e azeitonas",price:54},{name:"Quattro Formaggi",detail:"Quatro queijos, mel e toque de alecrim",price:59},{name:"Nobre Especial",detail:"Tomate confit, burrata e pesto",price:64}];
-function ModelDemo(){const {slug}=useParams({from:"/modelos/$slug"});const item=useMemo(()=>catalog.find(x=>x.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"")===slug),[slug]);const [cart,setCart]=useState<number[]>([]);const [tab,setTab]=useState("PIZZAS");const [notice,setNotice]=useState(false);const [mobile,setMobile]=useState(false);if(!item)return <main className="demo-not-found"><Link to="/">← Voltar para PROSITES</Link><h1>Modelo não encontrado.</h1></main>;
+function ModelDemo(){const {slug}=useParams({from:"/modelos/$slug"});const item=useMemo(()=>catalog.find(x=>x.name.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"")===slug),[slug]);const [cart,setCart]=useState<number[]>([]);const [tab,setTab]=useState("PIZZAS");const [notice,setNotice]=useState(false);const [mobile,setMobile]=useState(false);if(!item)return <main className="demo-not-found"><Link to="/">← Voltar para PROSITES</Link><h1>Modelo não encontrado.</h1></main>;
  const isForno=item.kind==="forno",isCrown=item.kind==="crown",isNexa=item.kind==="nexa";
  const count=cart.length;
  const add=(i:number)=>setCart(v=>[...v,i]);
