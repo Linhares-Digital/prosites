@@ -88,3 +88,15 @@
  .model-card.touch-preview .preview-open{opacity:1;transform:none}
 }
 @media(prefers-reduced-motion:reduce){.preview-art .art-disc{animation:none}.model-card,.preview,.preview-open{transition:none!important}}
+
+/* Real segment photography inside each miniature website preview. */
+.preview-art{position:relative;isolation:isolate;overflow:hidden;border-radius:14px;min-width:42%;min-height:150px;background:#17100c;box-shadow:0 12px 28px #0008}
+.preview-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:inherit;filter:saturate(1.12) contrast(1.04);transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .5s}
+.preview-art:after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;background:linear-gradient(145deg,#120c0870,transparent 45%,#120c0875);pointer-events:none}
+.preview-art .art-disc,.preview-art .art-card{z-index:2;position:absolute}
+.preview-art .art-disc{right:9%;top:12%;width:58px;height:58px}
+.preview-art .art-card{right:7%;bottom:12%;width:65px;height:48px}
+.model-card:hover .preview-photo,.model-card:focus-within .preview-photo,.model-card.touch-preview .preview-photo{transform:scale(1.13);filter:saturate(1.25) contrast(1.08)}
+.preview-forno .preview-photo,.preview-bistro .preview-photo{object-position:center 55%}
+.preview-crown .preview-photo,.preview-barber .preview-photo{object-position:center 42%}
+@media(max-width:760px){.preview-art{min-height:125px}.preview-art .art-disc{width:45px;height:45px}.preview-art .art-card{width:50px;height:38px}}
