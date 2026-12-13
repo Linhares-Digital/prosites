@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowUpRight, ShoppingBag, Plus, Minus, Menu, MessageCircle,
 export const Route = createFileRoute("/modelos/$slug")({ component: ModelDemo });
 const catalog = [
  {name:"Forno Nobre",category:"Restaurante",kind:"forno",description:"Pizzaria artesanal. Massa de longa fermentação, ingredientes selecionados e sabor que reúne."},
+ {name:"Açaí Lab",category:"Açaí e sobremesas",kind:"acai",description:"Açaí cremoso, frutas frescas e combinações para montar do seu jeito."},
  {name:"Volttech Store",category:"Tecnologia",kind:"volt",description:"Tecnologia para acompanhar seu ritmo. Uma vitrine de produtos e inovação."},
  {name:"Black Crown",category:"Barbearia",kind:"crown",description:"Mais que um corte. Um espaço de estilo, cuidado e personalidade."},
  {name:"Urban Supply",category:"Moda",kind:"urban",description:"Vista sua atitude. Essenciais urbanos para todos os dias."},
