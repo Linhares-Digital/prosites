@@ -10,3 +10,5 @@
 
 /* Motion layers retain their own transforms while responding to scroll and pointer input. */
 .hero-stage .device,.hero-stage .phone{translate:var(--mx,0px) var(--my,0px);transition:translate .25s ease-out}.hero-stage .device-back{translate:var(--mx-back,0px) var(--my-back,0px)}[data-parallax]{translate:0 var(--parallax-y,0px)}@media(max-width:760px){.hero-stage .device,.hero-stage .phone{translate:none}}@media(prefers-reduced-motion:reduce){[data-parallax]{translate:none!important}.hero-stage .device,.hero-stage .phone{translate:none!important}}
+
+.brand-image{width:48px;height:48px;object-fit:contain;flex:none}.brief-brand{display:flex;align-items:center;gap:12px}.brief-brand img{width:42px;height:42px;object-fit:contain}.brief-brand span{font:9px var(--mono);letter-spacing:.12em;color:#ff985d}
