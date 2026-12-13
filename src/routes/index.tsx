@@ -7,6 +7,7 @@ export const Route = createFileRoute("/")({ component: Home });
 const wa = "https://wa.me/5562994897943?text=";
 const models = [
   ["Forno Nobre","Restaurantes","Essencial","Uma experiência gastronômica com identidade artesanal e cardápio em destaque.","forno"],
+  ["Açaí Lab","Restaurantes","Essencial","Açaí, combinações criativas e uma vitrine irresistível para pedir.","acai"],
   ["Volttech Store","Tecnologia","Profissional","Tecnologia em uma vitrine objetiva, moderna e cheia de energia.","volt"],
   ["Black Crown","Barbearias","Essencial","Estética premium, serviços e agendamento demonstrativo.","crown"],
   ["Urban Supply","Moda","Profissional","Editorial urbano com foco em coleção e atitude.","urban"],
@@ -29,6 +30,7 @@ const categories = ["Todas","Restaurantes","Lojas virtuais","Moda","Tecnologia",
 function slug(s:string){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"");}
 const previewPhotos:Record<string,string>={
  forno:"https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=82",
+ acai:"https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38?auto=format&fit=crop&w=900&q=82",
  volt:"https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=82",
  crown:"https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=82",
  urban:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=82",
