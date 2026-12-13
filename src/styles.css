@@ -27,3 +27,61 @@
 .demo-drive .generic-hero{background:radial-gradient(ellipse at 80% 50%,#4e505455,transparent 48%),#0c0e10}.demo-drive .generic-orb{background:radial-gradient(circle at 30% 30%,#d8dcdf,#78838c 50%,#171c21 78%)}
 .demo-constru .generic-hero{background:radial-gradient(ellipse at 80% 50%,#8b5b2d55,transparent 48%),#17110c}.demo-constru .generic-orb{background:radial-gradient(circle at 30% 30%,#f0bd79,#bd7637 50%,#38200e 78%)}
 .demo-launch .generic-hero{background:radial-gradient(ellipse at 80% 50%,#773f2c55,transparent 48%),#130d0b}.demo-launch .generic-orb{background:radial-gradient(circle at 30% 30%,#ffd0a5,#ed7842 50%,#37160d 78%)}
+
+/* PROSITES playful 3D art direction — tactile, colorful, and touch friendly. */
+:root{--toon-orange:#ff793b;--toon-yellow:#ffc36c;--toon-cream:#fff0d8;--toon-outline:#21140e}
+.site-shell{background:radial-gradient(ellipse at 15% 24%,#ff76200d,transparent 32%),radial-gradient(ellipse at 86% 62%,#ff9a3210,transparent 36%),#080808}
+.hero-grid{opacity:.55;background-size:64px 64px}
+.hero-glow{background:radial-gradient(circle,#ff7b3b35,#ff9d3712 44%,transparent 72%);filter:blur(22px)}
+.hero h1 span{filter:drop-shadow(0 5px 22px #ff762a35)}
+.hero-stage{filter:drop-shadow(0 28px 30px #0008)}
+.device,.phone{border:2px solid #554236;border-radius:18px;box-shadow:0 35px 0 -22px #0008,0 45px 90px #000b,0 0 50px #ff8b3b20}
+.device-main{border-radius:20px}
+.phone{border-radius:29px;border-width:5px}
+.orbit{border-width:2px;border-style:dashed;border-color:#ff9b5b55}
+.hero-proof span{border:1px solid #ff9b5b35;border-radius:999px;padding:7px 11px;background:#17100c}
+.marquee{mask-image:linear-gradient(90deg,transparent,black 8%,black 92%,transparent)}
+.model-card{position:relative;transform-origin:center;transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s;will-change:transform}
+.model-card:hover,.model-card:focus-within{z-index:4;transform:translateY(-7px) scale(1.025);filter:drop-shadow(0 22px 22px #0008)}
+.model-preview-link{border-radius:17px;overflow:visible;outline-offset:5px}
+.preview{height:245px;border:2px solid #554035;border-radius:17px;padding:14px;background:linear-gradient(145deg,#35251c,#100d0b);box-shadow:inset 0 1px #ffffff25,0 12px 0 -7px #2a1b13,0 22px 35px #0008;transition:transform .38s cubic-bezier(.2,.8,.2,1),box-shadow .38s,border-color .38s;isolation:isolate}
+.preview:before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;opacity:0;background:radial-gradient(circle at var(--pointer-x,50%) var(--pointer-y,50%),#ffb46c45,transparent 48%);transition:opacity .25s}
+.model-card:hover .preview,.model-card:focus-within .preview{transform:rotateX(5deg) rotateY(-5deg) translateY(-6px) scale(1.035);border-color:#ff985e;box-shadow:inset 0 1px #ffffff45,0 14px 0 -7px #492a19,0 32px 55px #000b,0 0 35px #ff6b2530}
+.model-card:hover .preview:before,.model-card:focus-within .preview:before{opacity:1}
+.preview-top{height:22px;border-bottom:1px solid #ffffff30}
+.preview-top>span{width:6px;height:6px;background:#ff9860}
+.preview-top>span:nth-child(2){background:#ffc66f}.preview-top>span:nth-child(3){background:#9cdb9a}
+.preview-top>i{margin-left:auto;color:#ffae70;font-size:14px}
+.preview-copy b{letter-spacing:-.06em;text-shadow:0 3px 12px #0008}
+.preview-art .art-disc{border:5px solid #ffb16c55;box-shadow:0 10px 0 -5px #713819,0 0 42px #ff743d66;animation:toon-float 5s ease-in-out infinite}
+.preview-art .art-card{border:2px solid #80614a;border-radius:12px;box-shadow:7px 9px 0 #0007;transform:rotate(8deg);background:linear-gradient(145deg,#514035,#18110d)}
+.art-card span{border-radius:5px;background:linear-gradient(90deg,#ff9b5d,#ffce8b)}
+.preview-cta{display:inline-block;padding:6px 9px;border:1px solid #ff9b5d;border-radius:999px;background:#ff7b381c}
+.preview-bottom{font-size:7px;letter-spacing:.1em}
+.preview-open{width:42px;height:42px;border-radius:50%;opacity:0;transform:translateY(8px) rotate(-12deg) scale(.8);transition:opacity .25s,transform .3s;box-shadow:0 7px 20px #0008}
+.model-card:hover .preview-open,.model-card:focus-within .preview-open{opacity:1;transform:translateY(0) rotate(0) scale(1)}
+.model-meta h3{transition:color .25s}
+.model-card:hover .model-meta h3,.model-card:focus-within .model-meta h3{color:#ffae78}
+.model-index{border:1px solid #ffffff20;border-radius:999px;padding:6px 8px}
+.model-actions a{transition:transform .2s,color .2s}
+.model-actions a:hover{transform:translateX(3px);color:#ffc18d}
+.button{border-radius:999px}
+.button-primary{box-shadow:0 7px 0 #8e3517,0 13px 30px #ff6b2535}
+.button-primary:hover{transform:translateY(-5px);box-shadow:0 10px 0 #8e3517,0 20px 35px #ff6b2544}
+.button-ghost,.button-outline{border-radius:999px}
+.site-header{border-bottom-color:#ff9b5b20}
+.section h2{letter-spacing:-.075em}
+.section .eyebrow,.hero-eyebrow{color:#ffb17d}
+.plan-card,.feature-card,.portfolio-card{border-radius:18px}
+.plan-card:hover,.feature-card:hover,.portfolio-card:hover{border-color:#ff985e;box-shadow:0 24px 50px #0008,0 0 35px #ff6b2518}
+@keyframes toon-float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+@media(hover:none),(pointer:coarse){
+ .model-card{transition:transform .18s,filter .18s}
+ .model-card:active{transform:scale(.975)}
+ .model-card:active .preview{transform:scale(1.045);border-color:#ff985e;box-shadow:0 20px 35px #000a,0 0 30px #ff6b2535}
+ .model-card:active .preview-open{opacity:1;transform:none}
+ .preview-open{opacity:1;width:36px;height:36px}
+ .model-card:hover{transform:none;filter:none}
+ .model-card:hover .preview{transform:none}
+}
+@media(prefers-reduced-motion:reduce){.preview-art .art-disc{animation:none}.model-card,.preview,.preview-open{transition:none!important}}
