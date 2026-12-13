@@ -27,8 +27,28 @@ const models = [
 ] as const;
 const categories = ["Todas","Restaurantes","Lojas virtuais","Moda","Tecnologia","Eletrônicos","Barbearias","Clínicas","Imobiliárias","Arquitetura","Automotivos","Profissionais","Empresas e serviços","Landing pages","Serviços","Beleza","Decoração"];
 function slug(s:string){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"");}
+const previewPhotos:Record<string,string>={
+ forno:"https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=82",
+ volt:"https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=82",
+ crown:"https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=82",
+ urban:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=82",
+ nexa:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=82",
+ axis:"https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=82",
+ bistro:"https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=82",
+ casa:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=82",
+ atelier:"https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=82",
+ pixel:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=82",
+ barber:"https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=82",
+ aura:"https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=82",
+ horizonte:"https://images.unsplash.com/photo-1600592744388-703bb4ea0c57?auto=format&fit=crop&w=900&q=82",
+ forma:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=82",
+ drive:"https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=82",
+ prime:"https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=82",
+ constru:"https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=82",
+ launch:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=82"
+};
 function ModelPreview({kind}:{kind:string}) {
-  return <div className={"preview preview-"+kind}><div className="preview-top"><span/><span/><span/><i>✳</i></div><div className="preview-content"><div className="preview-copy"><small>EXPERIÊNCIA DIGITAL</small><b>{kind==="forno"?"SABOR QUE":kind==="crown"?"ESTILO É":kind==="nexa"?"NOVA FORMA DE":"IDEIAS EM"}<br/>{kind==="forno"?"MARCA MOMENTOS":kind==="crown"?"IDENTIDADE":kind==="nexa"?"COMPRAR MELHOR":"MOVIMENTO"}</b><em>Explore uma nova experiência.</em><span className="preview-cta">DESCOBRIR ↗</span></div><div className="preview-art"><div className="art-disc"/><div className="art-card"><span/><span/><span/></div></div></div><div className="preview-bottom"><span>DESIGN / DIGITAL</span><span>01 — 04</span></div></div>;
+  return <div className={"preview preview-"+kind}><div className="preview-top"><span/><span/><span/><i>✳</i></div><div className="preview-content"><div className="preview-copy"><small>EXPERIÊNCIA DIGITAL</small><b>{kind==="forno"?"SABOR QUE":kind==="crown"?"ESTILO É":kind==="nexa"?"NOVA FORMA DE":"IDEIAS EM"}<br/>{kind==="forno"?"MARCA MOMENTOS":kind==="crown"?"IDENTIDADE":kind==="nexa"?"COMPRAR MELHOR":"MOVIMENTO"}</b><em>Explore uma nova experiência.</em><span className="preview-cta">DESCOBRIR ↗</span></div><div className="preview-art"><img className="preview-photo" src={previewPhotos[kind]||previewPhotos.launch} alt="" loading="lazy"/><div className="art-disc"/><div className="art-card"><span/><span/><span/></div></div></div><div className="preview-bottom"><span>DESIGN / DIGITAL</span><span>01 — 04</span></div></div>;
 }
 function Header(){const [open,setOpen]=useState(false);return <header className="site-header"><a className="brand" href="/"><img className="brand-image" src="/prosites-logo.png" alt="" /><span>PROSITES<small>WEB EXPERIENCE STUDIO</small></span></a><nav className={open?"nav-open":""}><a href="#modelos" onClick={()=>setOpen(false)}>Modelos</a><a href="#processo" onClick={()=>setOpen(false)}>Como funciona</a><a href="#planos" onClick={()=>setOpen(false)}>Planos</a><a href="#portfolio" onClick={()=>setOpen(false)}>Portfólio</a><a className="nav-mobile-cta" href="/configurador">COMEÇAR PROJETO <ArrowUpRight size={15}/></a></nav><a className="button button-small header-cta" href="/configurador">COMEÇAR PROJETO <ArrowUpRight size={15}/></a><button className="menu-toggle" aria-label="Abrir menu" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button></header>}
 function ModelCard({m}:{m:typeof models[number]}){const [touchPreview,setTouchPreview]=useState(false);const demoHref="/modelos/"+slug(m[0]);return <article className={touchPreview?"model-card touch-preview":"model-card"}><a className="model-preview-link" href={demoHref} onClick={e=>{if(window.matchMedia("(hover: none)").matches&&!touchPreview){e.preventDefault();setTouchPreview(true)}}} aria-label={"Ver demonstração "+m[0]+(touchPreview?" — toque novamente para abrir":" — toque para ampliar a prévia")}><ModelPreview kind={m[4]}/><span className="preview-open"><ArrowUpRight/></span></a><div className="model-meta"><div><span className="eyebrow">{m[1]} · PLANO {m[2]}</span><h3>{m[0]}</h3></div><span className="model-index">/{String(models.indexOf(m)+1).padStart(2,"0")}</span></div><p>{m[3]}</p><div className="model-actions"><a href={"/modelos/"+slug(m[0])}>VER DEMONSTRAÇÃO <ArrowUpRight size={14}/></a><a href={wa+encodeURIComponent("Olá! Quero este modelo: "+m[0])}>QUERO ESSE MODELO <ArrowRight size={14}/></a></div></article>}
