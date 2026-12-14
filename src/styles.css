@@ -697,3 +697,368 @@ body:before{
   }
 }
 
+/* REORGANIZAÇÃO DESKTOP — proporções compactas, navegação simples e sem zoom exagerado */
+@media (min-width: 761px) {
+  .neo-site {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .neo-site,
+  .neo-site * {
+    min-width: 0;
+  }
+
+  .neo-header {
+    height: 72px;
+    padding-inline: clamp(24px, 5vw, 76px);
+  }
+
+  .neo-nav {
+    gap: clamp(18px, 2.4vw, 34px);
+  }
+
+  .neo-header-cta {
+    min-height: 40px;
+    padding: 0 16px;
+    font-size: 9px;
+  }
+
+  .neo-hero {
+    min-height: 640px;
+    height: auto;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    gap: clamp(18px, 2.5vw, 40px);
+    padding: 58px clamp(28px, 5vw, 76px) 78px;
+  }
+
+  .neo-hero h1 {
+    max-width: 620px;
+    margin-block: 20px 18px;
+    font-size: clamp(40px, 4.15vw, 62px);
+    line-height: 1;
+  }
+
+  .neo-hero-copy > p {
+    max-width: 440px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .neo-hero-actions {
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .neo-button {
+    min-height: 46px;
+    padding-inline: 16px;
+    gap: 14px;
+    font-size: 9px;
+  }
+
+  .neo-hero-foot {
+    gap: 14px;
+    margin-top: 32px;
+  }
+
+  .neo-hero-foot span {
+    font-size: 7px;
+  }
+
+  .neo-hero-scene {
+    width: 100%;
+    height: clamp(390px, 39vw, 540px);
+    min-height: 0;
+    overflow: visible;
+    transform: none;
+  }
+
+  .neo-window {
+    animation-duration: 12s;
+  }
+
+  .neo-window:hover,
+  .neo-window.neo-window-focused {
+    transform: translate3d(0, -5px, 75px) rotateX(0) rotateY(0) rotateZ(0) scale(1.035) !important;
+    box-shadow: 0 28px 65px #000c, 0 0 0 1px #ff8a4e55 !important;
+    filter: brightness(1.06);
+  }
+
+  .neo-hero-scene:has(.neo-window-focused) .neo-window:not(.neo-window-focused) {
+    filter: brightness(.88);
+  }
+
+  .neo-window-copy strong {
+    font-size: clamp(15px, 1.55vw, 23px);
+  }
+
+  .neo-scroll-cue {
+    bottom: 24px;
+  }
+
+  .neo-hero-number {
+    bottom: 24px;
+  }
+
+  .neo-marquee {
+    padding-block: 14px;
+  }
+
+  .neo-section {
+    padding: 82px clamp(28px, 5vw, 76px);
+  }
+
+  .neo-projects {
+    padding-top: 82px;
+  }
+
+  .neo-section-heading {
+    gap: 28px;
+    margin-bottom: 34px;
+  }
+
+  .neo-section-heading h2,
+  .neo-devices-copy h2,
+  .neo-final h2 {
+    font-size: clamp(34px, 3.8vw, 54px);
+  }
+
+  .neo-section-heading > p {
+    max-width: 340px;
+    font-size: 12px;
+  }
+
+  .neo-project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 22px;
+  }
+
+  .neo-project-visual {
+    aspect-ratio: 16 / 10;
+    height: auto;
+    min-height: 0;
+  }
+
+  .neo-project-card,
+  .neo-project-card:hover,
+  .neo-project-card-focused {
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .neo-project-visual:hover,
+  .neo-project-card-focused .neo-project-visual {
+    transform: none !important;
+    border-color: #ffb15c !important;
+    box-shadow: 0 18px 42px #0009, 0 0 0 1px #ff8a4e55 !important;
+  }
+
+  .neo-project-open {
+    opacity: 1;
+    transform: none;
+  }
+
+  .neo-project-meta {
+    padding-block: 12px;
+  }
+
+  .neo-project-note {
+    margin-top: 22px;
+    font-size: 7px;
+  }
+
+  .neo-services-inner,
+  .neo-process-inner {
+    padding-top: 82px;
+    padding-bottom: 82px;
+  }
+
+  .neo-service {
+    min-height: 195px;
+    padding: 22px;
+  }
+
+  .neo-service h3 {
+    margin-top: 27px;
+    font-size: 17px;
+  }
+
+  .neo-why-layout {
+    grid-template-columns: .85fr 1.15fr;
+    gap: 4vw;
+  }
+
+  .neo-why-art {
+    min-height: 340px;
+  }
+
+  .neo-why-ring {
+    width: 280px;
+    height: 280px;
+  }
+
+  .neo-why-core {
+    width: 150px;
+    height: 150px;
+  }
+
+  .neo-why-core img {
+    width: 88px;
+    height: 88px;
+  }
+
+  .neo-process-inner {
+    padding-top: 82px;
+    padding-bottom: 86px;
+  }
+
+  .neo-timeline {
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  .neo-step h3 {
+    font-size: 15px;
+  }
+
+  .neo-step p {
+    font-size: 10px;
+    line-height: 1.65;
+  }
+
+  .neo-devices-inner {
+    grid-template-columns: .85fr 1.15fr;
+    gap: 3vw;
+    padding-top: 86px;
+    padding-bottom: 86px;
+  }
+
+  .neo-device-stage {
+    min-height: 370px;
+  }
+
+  .neo-final {
+    padding: 100px 28px 110px;
+  }
+
+  .neo-footer {
+    padding-inline: clamp(24px, 5vw, 76px);
+  }
+
+  .neo-cursor {
+    display: none !important;
+  }
+
+  .neo-site,
+  .neo-site a,
+  .neo-site button {
+    cursor: auto;
+  }
+
+  .neo-site button,
+  .neo-site a {
+    cursor: pointer;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 900px) {
+  .neo-header {
+    padding-inline: 22px;
+  }
+
+  .neo-nav {
+    gap: 14px;
+  }
+
+  .neo-nav a {
+    font-size: 10px;
+  }
+
+  .neo-hero {
+    display: block;
+    min-height: 0;
+    padding: 64px 28px 78px;
+  }
+
+  .neo-hero-copy {
+    max-width: 720px;
+  }
+
+  .neo-hero h1 {
+    max-width: 680px;
+    font-size: clamp(42px, 6vw, 56px);
+  }
+
+  .neo-hero-scene {
+    width: min(680px, 100%);
+    height: 420px;
+    margin: 22px auto 0;
+  }
+
+  .neo-hero-foot {
+    margin-top: 24px;
+  }
+
+  .neo-scroll-cue,
+  .neo-hero-number {
+    bottom: 22px;
+  }
+
+  .neo-project-grid {
+    gap: 22px 16px;
+  }
+
+  .neo-project-title strong {
+    font-size: clamp(21px, 3vw, 29px);
+  }
+
+  .neo-service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .neo-why-layout {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .neo-why-art {
+    min-height: 290px;
+  }
+
+  .neo-devices-inner {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .neo-device-stage {
+    min-height: 390px;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1100px) {
+  .neo-hero {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    min-height: 620px;
+    padding-inline: 30px;
+    gap: 14px;
+  }
+
+  .neo-hero h1 {
+    font-size: clamp(39px, 4.5vw, 50px);
+  }
+
+  .neo-hero-scene {
+    height: 430px;
+  }
+
+  .neo-window-copy strong {
+    font-size: 16px;
+  }
+
+  .neo-section {
+    padding-inline: 30px;
+  }
+}
+
