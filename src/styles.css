@@ -588,3 +588,14 @@ body:before{
   .neo-project-visual{aspect-ratio:4/3}
   .neo-project-title strong{font-size:29px}
 }
+
+
+/* Prévia isolada do Forno de Lenha dentro do modal PRO SITES */
+.neo-modal-demo{width:min(1280px,100%);height:94svh;max-height:94svh;overflow:hidden;display:flex;flex-direction:column;background:#100d0b}
+.neo-modal-demo .neo-modal-close{z-index:20;top:12px;right:12px;background:#080808e8;border-color:#ffb15c;color:#fff}
+.neo-demo-header{flex:none;min-height:66px;padding:12px 64px 12px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px;background:#100d0b;border-bottom:1px solid #ff8a4e55;color:#fff}
+.neo-demo-header small{display:block;color:#ffb15c;font:8px var(--neo-mono);letter-spacing:.16em}
+.neo-demo-header h3{margin:5px 0 0;font-size:16px;letter-spacing:.04em}
+.neo-demo-header>span{color:#ffd0ad;font:8px var(--neo-mono);letter-spacing:.1em;text-align:right}
+.neo-demo-frame{display:block;width:100%;flex:1;min-height:0;border:0;background:#f8eedb}
+@media(max-width:760px){.neo-modal-demo{width:100%;height:96svh;max-height:96svh}.neo-demo-header{min-height:60px;padding:10px 52px 10px 14px}.neo-demo-header h3{font-size:13px}.neo-demo-header>span{max-width:130px;font-size:6px;line-height:1.5}}
