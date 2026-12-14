@@ -1208,3 +1208,78 @@ body:before{
     font-size: clamp(36px, 4vw, 44px);
   }
 }
+
+
+/* HERO — colagem viva de vitrines, com profundidade e destaque ao toque */
+.neo-hero-scene{
+  perspective:1250px!important;
+  transform-style:preserve-3d!important;
+  overflow:visible!important;
+  contain:layout!important;
+}
+.neo-window{
+  transform-origin:center center!important;
+  transition:
+    transform .48s cubic-bezier(.2,.85,.25,1),
+    filter .35s ease,
+    border-color .35s ease,
+    box-shadow .4s ease!important;
+  will-change:transform,filter;
+  backface-visibility:hidden;
+}
+@media(min-width:761px){
+  .neo-window-0{
+    left:18%!important;top:19%!important;width:68%!important;height:61%!important;
+    z-index:12!important;
+    transform:rotate(-2.2deg) translateZ(35px)!important;
+  }
+  .neo-window-1{
+    left:1%!important;top:2%!important;width:48%!important;height:38%!important;
+    z-index:5!important;transform:rotate(-7deg) translateZ(-35px)!important;
+  }
+  .neo-window-2{
+    right:-1%!important;top:1%!important;width:46%!important;height:37%!important;
+    z-index:7!important;transform:rotate(6deg) translateZ(-15px)!important;
+  }
+  .neo-window-3{
+    left:-1%!important;bottom:2%!important;width:49%!important;height:38%!important;
+    z-index:8!important;transform:rotate(5deg) translateZ(15px)!important;
+  }
+  .neo-window-4{
+    right:0!important;bottom:0!important;width:47%!important;height:37%!important;
+    z-index:6!important;transform:rotate(-6deg) translateZ(-25px)!important;
+  }
+}
+.neo-window.neo-window-focused,
+.neo-window:hover{
+  z-index:60!important;
+  transform:translate3d(0,-10px,145px) rotate(0deg) scale(1.12)!important;
+  filter:brightness(1.13) saturate(1.08)!important;
+  border-color:#ffbd82!important;
+  box-shadow:0 38px 90px #000f,0 0 0 1px #ff9a5caa,0 0 55px #ff6b2566!important;
+}
+.neo-hero-scene:has(.neo-window-focused) .neo-window:not(.neo-window-focused){
+  filter:brightness(.72) saturate(.82);
+}
+.neo-window.neo-window-focused .neo-window-copy em{
+  background:#ff6b25!important;border-color:#ffbd82!important;color:#160b05!important;
+}
+@media(max-width:760px){
+  .neo-hero-scene{height:390px!important;overflow:visible!important;margin-inline:-8px!important}
+  .neo-window-0{left:15%!important;top:20%!important;width:75%!important;height:58%!important;z-index:12!important;transform:rotate(-2deg)!important}
+  .neo-window-1{left:-1%!important;top:4%!important;width:52%!important;height:36%!important;z-index:5!important;transform:rotate(-7deg)!important}
+  .neo-window-2{right:-1%!important;top:3%!important;width:49%!important;height:35%!important;z-index:7!important;transform:rotate(6deg)!important}
+  .neo-window-3{left:-2%!important;bottom:3%!important;width:51%!important;height:35%!important;z-index:8!important;transform:rotate(5deg)!important}
+  .neo-window-4{right:-2%!important;bottom:2%!important;width:49%!important;height:36%!important;z-index:6!important;transform:rotate(-6deg)!important}
+  .neo-window.neo-window-focused{
+    transform:translate3d(0,-5px,90px) rotate(0deg) scale(1.09)!important;
+  }
+  .neo-hero-scene:has(.neo-window-focused) .neo-window:not(.neo-window-focused){filter:brightness(.76)}
+}
+@media(max-width:420px){
+  .neo-hero-scene{height:350px!important}
+  .neo-window.neo-window-focused{transform:translate3d(0,-4px,70px) scale(1.06)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .neo-window{transition:none!important}
+}
