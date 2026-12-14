@@ -610,3 +610,90 @@ body:before{
 .neo-project-0 .neo-project-visual:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#05080e22 0%,#05080e00 30%,#05080edb 100%);pointer-events:none}
 .neo-project-0 .neo-project-top,.neo-project-0 .neo-project-title,.neo-project-0 .neo-project-open{z-index:2}
 @media(max-width:760px){.neo-window-0{left:12%;top:20%;width:84%;height:62%;transform:translate3d(0,0,180px) rotate(0)}}
+
+/* AJUSTES DESKTOP — estabilidade das vitrines e do catálogo */
+@media (min-width: 761px) {
+  .neo-hero-scene {
+    overflow: visible;
+    perspective: 1250px;
+    transform-style: preserve-3d;
+  }
+
+  .neo-window {
+    backface-visibility: hidden;
+  }
+
+  .neo-window-0 {
+    left: 10%;
+    top: 15%;
+    width: 82%;
+    height: 70%;
+    transform: translate3d(var(--px, 0), var(--py, 0), 95px)
+      rotateY(calc(-3deg + var(--ry, 0deg)))
+      rotateX(calc(1deg + var(--rx, 0deg)));
+  }
+
+  .neo-window-0:hover:not(.neo-window-focused) {
+    transform: translate3d(var(--px, 0), calc(var(--py, 0px) - 5px), 115px)
+      rotateY(calc(-2deg + var(--ry, 0deg)))
+      rotateX(var(--rx, 0deg));
+  }
+
+  .neo-live-preview-hero {
+    width: 200%;
+    height: 200%;
+    transform: scale(.5);
+    transform-origin: top left;
+    backface-visibility: hidden;
+  }
+
+  .neo-project-grid {
+    column-gap: clamp(22px, 2.2vw, 34px);
+    row-gap: clamp(28px, 3vw, 42px);
+  }
+
+  .neo-project-card,
+  .neo-project-visual {
+    min-width: 0;
+  }
+
+  .neo-project-card-focused,
+  .neo-project-card:hover {
+    transform: translateY(-7px) scale(1.025);
+  }
+
+  .neo-project-card-focused .neo-project-visual,
+  .neo-project-card:hover .neo-project-visual {
+    transform: scale(1.005) !important;
+  }
+
+  .neo-live-preview-card {
+    width: 300%;
+    height: 300%;
+    transform: scale(.333333);
+    transform-origin: top left;
+    backface-visibility: hidden;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  .neo-hero-scene {
+    width: min(850px, 100%);
+    height: 520px;
+    min-height: 0;
+  }
+
+  .neo-window-0 {
+    left: 9%;
+    width: 84%;
+  }
+}
+
+@media (min-width: 1101px) {
+  .neo-hero-scene {
+    min-width: 0;
+    height: min(650px, 70vh);
+    min-height: 520px;
+  }
+}
+
