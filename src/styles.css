@@ -1421,3 +1421,68 @@ body:before{
     translate: none !important;
   }
 }
+
+
+/* FORNO DE LENHA — miniatura editorial limpa nas vitrines da PRO SITES */
+.forno-preview{
+  position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;overflow:hidden;
+  color:#24170f;background:linear-gradient(135deg,#f8efdf,#ead9bf);
+  font-family:Arial,Helvetica,sans-serif;text-align:left;
+}
+.forno-preview-bar{
+  min-height:42px;padding:0 4.5%;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:#fffaf0;border-bottom:1px solid #5d3a241c;color:#3b281b;
+}
+.forno-preview-bar>b{font-size:clamp(9px,1.15vw,15px);font-weight:900;letter-spacing:-.04em;white-space:nowrap}
+.forno-preview-bar>b span{color:#d94b2b}
+.forno-preview-bar>small{font-size:clamp(5px,.55vw,8px);font-weight:800;letter-spacing:.08em;white-space:nowrap}
+.forno-preview-bar>i{font-size:clamp(5px,.55vw,8px);font-style:normal;font-weight:900;color:#45834b;white-space:nowrap}
+.forno-preview-body{position:relative;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:2%;flex:1;min-height:0;padding:4% 5%;background:radial-gradient(ellipse at 80% 55%,#d79a5a40,transparent 42%)}
+.forno-preview-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(5px,1vw,13px);max-width:100%}
+.forno-preview-copy>small{font-size:clamp(6px,.7vw,9px);font-weight:900;letter-spacing:.16em;color:#a54b2d}
+.forno-preview-copy>strong{max-width:440px;font-family:Georgia,serif;font-size:clamp(15px,2.15vw,30px);line-height:.98;letter-spacing:-.055em;color:#2b1b12}
+.forno-preview-copy>p{max-width:330px;margin:0;font-size:clamp(7px,.8vw,11px);line-height:1.5;color:#765b47}
+.forno-preview-copy>span{margin-top:3px;padding:9px 13px;background:#d94b2b;color:#fff8eb;font-size:clamp(6px,.65vw,9px);font-weight:900;letter-spacing:.08em}
+.forno-preview-food{width:100%;aspect-ratio:1.12/1;background-size:cover;background-position:center;border:7px solid #fff8eb;border-radius:50%;box-shadow:0 14px 35px #4b281e35;transform:rotate(4deg)}
+.forno-preview-foot{min-height:25px;display:flex;align-items:center;justify-content:center;padding:5px 10px;background:#38261c;color:#f5dfbf;font-size:clamp(5px,.55vw,8px);font-weight:800;letter-spacing:.14em;text-align:center}
+.forno-preview-compact .forno-preview-bar{min-height:36px}
+.forno-preview-compact .forno-preview-body{padding:4% 5%;grid-template-columns:1.15fr .85fr}
+.forno-preview-compact .forno-preview-copy>strong{font-size:clamp(15px,2vw,26px)}
+.forno-preview-compact .forno-preview-copy>p,
+.forno-preview-compact .forno-preview-copy>span,
+.forno-preview-compact .forno-preview-foot{display:none}
+.forno-preview-compact .forno-preview-food{border-width:5px}
+.neo-project-0 .neo-project-visual{background-color:#e9d6bd}
+.neo-project-0 .neo-project-title{bottom:22px}
+.neo-project-0 .neo-project-title em{max-width:75%}
+@media(max-width:760px){
+  .neo-hero-scene{height:310px!important;min-height:0!important;margin:24px 0 0!important;overflow:hidden!important;perspective:none!important}
+  .neo-hero-scene>.neo-window:not(.neo-window-0){display:none!important}
+  .neo-window-0{left:2%!important;top:5%!important;width:96%!important;height:88%!important;transform:none!important;animation:neo-window-float-main 8s ease-in-out infinite!important}
+  .neo-window-0 .neo-window-top{padding:9px 11px}
+  .neo-window-0 .neo-window-top>span:nth-child(2),
+  .neo-window-0 .neo-window-top>i,
+  .neo-window-0 .neo-window-copy,
+  .neo-window-0 .neo-window-index{display:none!important}
+  .neo-hero-scene>.neo-scene-chip,
+  .neo-hero-scene>.neo-scene-label{display:none!important}
+  .forno-preview-bar{min-height:34px;padding-inline:4%}
+  .forno-preview-bar>b{font-size:10px}
+  .forno-preview-bar>small{font-size:5px}
+  .forno-preview-bar>i{font-size:5px}
+  .forno-preview-body{padding:4% 4%;gap:2%}
+  .forno-preview-copy{gap:7px}
+  .forno-preview-copy>small{font-size:6px}
+  .forno-preview-copy>strong{font-size:clamp(15px,4.5vw,23px)}
+  .forno-preview-copy>p{font-size:7px}
+  .forno-preview-copy>span{font-size:6px;padding:7px 9px}
+  .forno-preview-food{border-width:4px}
+  .forno-preview-foot{min-height:20px;font-size:5px;letter-spacing:.08em}
+  .neo-project-0 .forno-preview-bar>small{display:none}
+  .neo-project-0 .neo-project-visual{aspect-ratio:16/10}
+}
+@media(max-width:390px){
+  .neo-hero-scene{height:280px!important}
+  .forno-preview-copy>strong{font-size:15px}
+  .forno-preview-food{width:95%}
+}
