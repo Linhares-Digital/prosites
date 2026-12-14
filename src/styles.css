@@ -1487,7 +1487,6 @@ body:before{
   .forno-preview-food{width:95%}
 }
 
-
-/* Forno de Lenha: imagem limpa com apenas o botão de demonstração. */
-.neo-project-forno .neo-project-open{top:50%;right:auto;bottom:auto;left:50%;opacity:1;transform:translate(-50%,-50%);padding:14px 20px;border-radius:4px;background:#f4a261;color:#15100b;font-size:9px;font-weight:800;letter-spacing:.1em;white-space:nowrap;box-shadow:0 8px 28px #0005;}
-.neo-project-forno:hover .neo-project-open{transform:translate(-50%,-50%);}
+/* Forno de Lenha no destaque principal: somente o botão laranja. */
+.neo-window-forno .neo-window-demo-button{position:absolute;z-index:3;left:50%;top:57%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:7px;padding:10px 14px;background:#f4a261;color:#17100b;border:1px solid #ffc18b;border-radius:3px;font:700 7px var(--neo-mono);letter-spacing:.12em;white-space:nowrap;box-shadow:0 8px 26px #0008;}
+.neo-window-forno:hover .neo-window-demo-button{transform:translate(-50%,-50%);}
