@@ -439,19 +439,23 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 @media(max-width:760px){.neo-window.neo-window-focused{transform:translate3d(0,-7px,140px) rotate(0) scale(1.08)!important}.neo-hero-scene:has(.neo-window-focused) .neo-window:not(.neo-window-focused){filter:brightness(.78)}}
 
 
-/* Correção de foco 3D: catálogo e interação consistente em mouse/toque */
-.neo-project-grid{position:relative;isolation:isolate;perspective:1400px}
-.neo-project-card{position:relative;z-index:1;transform:translateZ(0);transform-style:preserve-3d;transition:transform .48s cubic-bezier(.2,.8,.2,1),filter .4s,opacity .4s}
-.neo-project-card-focused{z-index:30;transform:translate3d(0,-10px,90px) scale(1.045);filter:brightness(1.1)}
-.neo-project-card-focused .neo-project-visual{border-color:#9bc8ff!important;box-shadow:0 38px 95px #000d,0 0 0 1px #72aaff55,0 0 48px #3985ff55!important;transform:translateZ(0) scale(1.015)}
-.neo-project-grid:has(.neo-project-card-focused) .neo-project-card:not(.neo-project-card-focused){filter:brightness(.58) saturate(.72);opacity:.78}
-.neo-project-visual{touch-action:pan-y;transition:transform .48s cubic-bezier(.2,.8,.2,1),border-color .4s,box-shadow .4s,filter .4s}
+/* Catálogo: zoom limpo e destaque igual às janelas 3D do hero */
+.neo-project-grid{position:relative;isolation:isolate;perspective:none}
+.neo-project-card{position:relative;z-index:1;min-width:0;opacity:1;filter:none;transform:none;transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .4s}
+.neo-project-card-focused{z-index:20;transform:translateY(-12px) scale(1.055);filter:brightness(1.08)}
+.neo-project-visual{position:relative;transform:none!important;transform-origin:center center;touch-action:pan-y;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .4s,box-shadow .4s,filter .4s}
+.neo-project-card-focused .neo-project-visual{transform:scale(1.015)!important;border-color:#9bc8ff!important;box-shadow:0 32px 75px #000d,0 0 0 1px #72aaff66,0 0 42px #3985ff44!important;filter:brightness(1.08)}
 .neo-project-card-focused .neo-project-open{opacity:1;transform:none}
 .neo-project-meta button{position:relative;z-index:2}
+.neo-project-visual:focus-visible{outline:2px solid #8bbcff;outline-offset:5px}
+@media(hover:hover) and (pointer:fine){
+ .neo-project-card:hover{z-index:20;transform:translateY(-12px) scale(1.055);filter:brightness(1.08)}
+ .neo-project-card:hover .neo-project-visual{transform:scale(1.015)!important;border-color:#9bc8ff!important;box-shadow:0 32px 75px #000d,0 0 0 1px #72aaff66,0 0 42px #3985ff44!important}
+}
 @media(hover:none),(pointer:coarse){
- .neo-project-card-focused{transform:translate3d(0,-5px,35px) scale(1.015)}
- .neo-project-card-focused .neo-project-visual{transform:none}
- .neo-project-grid:has(.neo-project-card-focused) .neo-project-card:not(.neo-project-card-focused){filter:brightness(.78);opacity:.9}
+ .neo-project-card-focused{transform:translateY(-5px) scale(1.015)}
+ .neo-project-card-focused .neo-project-visual{transform:none!important}
+ .neo-project-open{opacity:1;transform:none}
 }
 @media(prefers-reduced-motion:reduce){
  .neo-project-card,.neo-project-visual{transition:none!important;transform:none!important}
