@@ -603,3 +603,122 @@ footer{background:#050505!important;color:#fff;border-top:1px solid #ff171744}
  .checkout-form .items{max-height:190px}
  .checkout-form .checkout{bottom:-1px}
 }
+
+
+/* Redesign alinhado à referência visual enviada */
+:root{--red:#f01818;--yellow:#f01818;--orange:#f01818;--dark:#080707;--cream:#fff;--paper:#0b0909;--ink:#fff;--muted:#b8a8a8}
+body{background:#080707;color:#fff}
+.announcement{height:42px;background:#f01818;color:#fff;font-size:10px;letter-spacing:2px}
+.nav{height:86px;padding:0 4%;background:#080808f5;color:#fff;border-bottom:1px solid #f0181830;box-shadow:none}
+.brand{font-size:24px;color:#fff;gap:12px}
+.brand img{width:58px;height:58px;border-color:#f01818;background:#111}
+.brand b{color:#f01818}
+.brand small{color:#b9b0b0}
+.nav nav{gap:30px;font-size:12px;color:#f1eeee}
+.nav nav a:hover{color:#f01818}
+.cartbtn{border:1px solid #ffffff55;color:#fff;padding:12px 17px;font-size:11px}
+.cartbtn b{background:#fff;color:#e01818}
+.demo-disabled{opacity:1;pointer-events:none}
+.hero{min-height:760px;padding:62px 8% 88px;background:radial-gradient(ellipse at 76% 48%,#5c080b55,transparent 43%),linear-gradient(110deg,#160606 0%,#100707 54%,#080707 100%);color:#fff;grid-template-columns:.92fr 1.08fr;gap:2%}
+.hero-copy{max-width:590px}
+.hero-copy>label,.heading label,.builder-intro>label,.cta>label{color:#ff6868;letter-spacing:2.6px}
+.hero h1{font:900 clamp(48px,5.6vw,78px)/.99 var(--display);letter-spacing:-3px;margin:24px 0;color:#fff;text-transform:uppercase}
+.hero h1 em,.heading h2 em,.builder-intro h2 em,.story-copy h3 em,.cta h2 em{color:#f01818}
+.hero-copy>p{max-width:440px;color:#d3c6c6;font-size:15px;line-height:1.85}
+.actions{gap:24px;margin-top:34px}
+.btn{background:#f01818;color:#fff;border-radius:8px 17px 5px 17px;padding:17px 23px;box-shadow:5px 6px 0 #fff;font-size:11px}
+.btn:hover{background:#ff2929;box-shadow:5px 8px 0 #fff}
+.under{color:#fff;border-color:#ffffff80;font-size:12px}
+.proof{color:#d7caca;font-size:12px;margin-top:58px}
+.hero-art{min-height:550px}
+.hero-pizza{width:min(39vw,470px);border:9px solid #241111;box-shadow:0 0 0 3px #f01818,0 0 45px #e0181855,0 35px 65px #000b}
+.orbit{width:min(48vw,570px);border:2px dotted #f0181877}
+.sticker{background:#f01818;color:#fff;box-shadow:5px 7px 0 #fff;font-size:15px}
+.sticker.bottom{background:#fff;color:#111}
+.ingredient{filter:drop-shadow(0 4px 8px #000)}
+.hero-foot{color:#c8b5b5}
+.ticker{background:#f01818;color:#fff;font-size:15px;letter-spacing:2px;padding:15px}
+.section{background:#0b0909;color:#fff}
+.menu,.story{background:#0b0909}
+.heading label{color:#ff6565}
+.heading h2,.builder-intro h2{color:#fff}
+.heading h2 em{color:#f01818}
+.heading>p{color:#bcaeae}
+.filters button,.options button{border-color:#ffffff35;color:#e9dddd}
+.filters button.selected,.filters button:hover{background:#f01818;border-color:#f01818}
+.pizza-card{background:#171111;color:#fff;border:1px solid #ffffff12;box-shadow:0 10px 35px #0007}
+.food{background:#251313}
+.tag{background:#f01818;color:#fff}
+.pizza-info p{color:#b9a9a9}
+.pizza-info>b,.addline{color:#ff3939}
+.addline{border-color:#ffffff20}
+.builder{background:#090707;color:#fff}
+.builder-box{background:#171111;border-color:#ffffff20}
+.builder-intro p{color:#c6b8b8}
+.story-copy{background:#f01818;color:#fff}
+.story-copy h3 em{color:#fff}
+.story-copy p{color:#ffe2e2}
+.combos{background:#170707}
+.combos .heading>p{color:#cdbbbb}
+.combo,.combo-feature{background:#171111;color:#fff;border:1px solid #ffffff20}
+.combo label,.combo-feature label{color:#ff7777}
+.combo p,.combo-feature p{color:#c5b5b5}
+.combo strong{color:#ff3030}
+.combo-price{background:#f01818;color:#fff}
+.cta{background:#100707;color:#fff}
+.cta h2 em{color:#f01818}
+.cta p{color:#c8baba}
+footer{background:#050505;color:#fff}
+.footer-grid h4{color:#f01818}
+.footer-grid p{color:#b9aaaa}
+.copyright{border-color:#ffffff20;color:#857979}
+.float-cart{background:#f01818;color:#fff}
+.toast{background:#1b1010;color:#fff}
+.drawer{background:#100d0d;color:#fff}
+.drawer-head{border-color:#ffffff20}
+.drawer-head small,.drawer-head button,.empty p,.note-label,.delivery,.drawer-foot{color:#c3aaaa}
+.drawer textarea{background:#1b1515;color:#fff;border-color:#ffffff30}
+.sum b,.item strong{color:#ff3b3b}
+.checkout{background:#f01818}
+@media(max-width:1000px){.hero{padding-left:6%;padding-right:6%;min-height:700px}.hero h1{font-size:clamp(44px,6vw,66px)}}
+@media(max-width:700px){
+ .announcement{height:34px;font-size:7px;letter-spacing:1px;padding:0 8px;text-align:center}
+ .nav{height:68px;padding:0 14px}
+ .brand{font-size:18px;gap:8px}
+ .brand img{width:43px;height:43px}
+ .brand small{font-size:6px}
+ .cartbtn{font-size:9px;padding:8px 10px}
+ .hero{min-height:auto;display:flex;flex-direction:column;align-items:stretch;padding:48px 21px 58px;gap:0}
+ .hero-copy{max-width:none}
+ .hero h1{font-size:clamp(43px,11.5vw,62px);line-height:1;letter-spacing:-2px;margin:19px 0}
+ .hero-copy>p{font-size:13px;line-height:1.75}
+ .actions{gap:16px;margin-top:25px}
+ .btn{padding:15px 16px;font-size:9px}
+ .proof{margin-top:30px;font-size:10px}
+ .hero-art{min-height:340px;margin-top:18px;width:100%}
+ .hero-pizza{width:min(72vw,310px);border-width:7px}
+ .orbit{width:min(84vw,360px)}
+ .sticker{font-size:10px;padding:9px 11px}
+ .sticker.top{top:2%;right:0}
+ .sticker.bottom{bottom:2%;left:0}
+ .ingredient{font-size:25px}
+ .hero-foot{left:21px;bottom:18px;font-size:7px;letter-spacing:1px}
+ .ticker{font-size:12px;padding:12px 8px}
+ .section{padding:66px 18px}
+ .heading h2,.builder-intro h2{font-size:43px}
+ .grid{grid-template-columns:1fr 1fr;gap:10px}
+ .food{height:145px}
+ .pizza-card{padding:6px}
+ .pizza-info{display:block;padding:10px 6px}
+ .pizza-info h3{font-size:15px}
+ .pizza-info p{font-size:9px;min-height:42px}
+ .pizza-info>b{display:block;margin-top:7px}
+ .addline{font-size:7px}
+ .story-grid{grid-template-columns:1fr}
+ .story-img{min-height:260px}
+ .story-last{display:none}
+ .combo-grid{grid-template-columns:1fr 1fr}
+ .combo-feature{grid-column:1/-1}
+}
+@media(max-width:370px){.hero h1{font-size:41px}.grid,.combo-grid{grid-template-columns:1fr}.combo-feature{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){.hero-pizza,.orbit,.ingredient{animation:none!important}}
