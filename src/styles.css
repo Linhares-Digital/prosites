@@ -1362,3 +1362,62 @@ body:before{
   .model-card .preview,.neo-project-card .neo-project-visual,
   .portfolio-card .preview{transition:none!important}
 }
+
+
+/* HERO VIVO — vitrines flutuam suavemente em camadas */
+@keyframes neo-window-float {
+  0%, 100% { translate: 0 0 0; }
+  50% { translate: 0 -9px 0; }
+}
+@keyframes neo-window-float-main {
+  0%, 100% { translate: 0 0 0; }
+  50% { translate: 0 -5px 0; }
+}
+@keyframes neo-window-float-left {
+  0%, 100% { translate: 0 0 0; }
+  50% { translate: -4px -10px 0; }
+}
+@keyframes neo-window-float-right {
+  0%, 100% { translate: 0 0 0; }
+  50% { translate: 4px -8px 0; }
+}
+.neo-hero-scene > .neo-window {
+  animation: neo-window-float 7.5s ease-in-out infinite;
+  will-change: translate;
+}
+.neo-hero-scene > .neo-window-0 {
+  animation-name: neo-window-float-main;
+  animation-duration: 8.5s;
+}
+.neo-hero-scene > .neo-window-1,
+.neo-hero-scene > .neo-window-3 {
+  animation-name: neo-window-float-left;
+  animation-duration: 7.2s;
+  animation-delay: -2.4s;
+}
+.neo-hero-scene > .neo-window-2,
+.neo-hero-scene > .neo-window-4 {
+  animation-name: neo-window-float-right;
+  animation-duration: 8s;
+  animation-delay: -4s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .neo-hero-scene > .neo-window:hover,
+  .neo-hero-scene > .neo-window.neo-window-focused {
+    animation-play-state: paused;
+  }
+}
+@media (max-width: 760px) {
+  .neo-hero-scene > .neo-window {
+    animation-duration: 8.5s;
+  }
+  .neo-hero-scene > .neo-window-0 {
+    animation-duration: 9s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .neo-hero-scene > .neo-window {
+    animation: none !important;
+    translate: none !important;
+  }
+}
