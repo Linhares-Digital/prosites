@@ -1283,3 +1283,82 @@ body:before{
 @media(prefers-reduced-motion:reduce){
   .neo-window{transition:none!important}
 }
+
+
+/* INTERAÇÃO UNIFICADA — todos os catálogos com relevo e zoom */
+.model-card,
+.neo-project-card,
+.portfolio-card{
+  transform-style:preserve-3d;
+  perspective:1100px;
+  transition:transform .45s cubic-bezier(.2,.85,.25,1),filter .4s,box-shadow .4s;
+}
+.model-card .preview,
+.neo-project-card .neo-project-visual,
+.portfolio-card .preview{
+  transform-origin:center center;
+  backface-visibility:hidden;
+  transition:transform .48s cubic-bezier(.2,.85,.25,1),
+    box-shadow .4s,border-color .35s,filter .35s!important;
+  will-change:transform;
+}
+@media(hover:hover) and (pointer:fine){
+  .model-card:hover,
+  .neo-project-card:hover,
+  .portfolio-card:hover{
+    position:relative;
+    z-index:30;
+    transform:translateY(-9px) scale(1.025);
+    filter:brightness(1.06);
+  }
+  .model-card:hover .preview,
+  .portfolio-card:hover .preview{
+    transform:perspective(1100px) translateZ(55px) rotateX(3deg) rotateY(-3deg) scale(1.035)!important;
+    border-color:#ffad78!important;
+    box-shadow:0 12px 0 -7px #6b351f,0 35px 70px #000e,0 0 42px #ff6b2540!important;
+  }
+  .neo-project-card:hover .neo-project-visual{
+    transform:perspective(1100px) translateZ(55px) rotateX(3deg) rotateY(-3deg) scale(1.035)!important;
+    border-color:#ffad78!important;
+    box-shadow:0 12px 0 -7px #6b351f,0 35px 70px #000e,0 0 42px #ff6b2540!important;
+    filter:brightness(1.1) saturate(1.08);
+  }
+}
+.model-card.touch-preview,
+.model-card:focus-within,
+.neo-project-card.neo-project-card-focused,
+.neo-project-card:focus-within,
+.portfolio-card:focus-within{
+  position:relative;
+  z-index:30;
+  transform:translateY(-7px) scale(1.025);
+  filter:brightness(1.07);
+}
+.model-card.touch-preview .preview,
+.model-card:focus-within .preview,
+.portfolio-card:focus-within .preview,
+.neo-project-card.neo-project-card-focused .neo-project-visual,
+.neo-project-card:focus-within .neo-project-visual{
+  transform:perspective(1100px) translateZ(45px) scale(1.035)!important;
+  border-color:#ffad78!important;
+  box-shadow:0 12px 0 -7px #6b351f,0 30px 60px #000e,0 0 40px #ff6b2540!important;
+  filter:brightness(1.1) saturate(1.08);
+}
+@media(hover:none),(pointer:coarse){
+  .model-card:active .preview,
+  .portfolio-card:active .preview,
+  .neo-project-card:active .neo-project-visual{
+    transform:translateY(-5px) scale(1.025)!important;
+    border-color:#ffad78!important;
+    box-shadow:0 25px 50px #000d,0 0 35px #ff6b2540!important;
+  }
+  .model-card.touch-preview .preview,
+  .neo-project-card.neo-project-card-focused .neo-project-visual{
+    transform:translateY(-5px) scale(1.035)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .model-card,.neo-project-card,.portfolio-card,
+  .model-card .preview,.neo-project-card .neo-project-visual,
+  .portfolio-card .preview{transition:none!important}
+}
