@@ -460,3 +460,131 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 @media(prefers-reduced-motion:reduce){
  .neo-project-card,.neo-project-visual{transition:none!important;transform:none!important}
 }
+
+
+/* PRO SITES — identidade oficial em preto, laranja elétrico, branco e prata */
+:root{
+  --neo-blue:#ff6b25;
+  --neo-cyan:#ffb15c;
+  --neo-bg:#080808;
+  --neo-panel:#11100f;
+  --neo-panel2:#191512;
+}
+body:before{
+  background:
+    radial-gradient(ellipse at 18% 8%,#6b2b1155,transparent 42%),
+    radial-gradient(ellipse at 85% 45%,#3d1b1035,transparent 38%),
+    #080808;
+}
+.neo-header{background:#080808df;border-bottom-color:#ff6b2526}
+.neo-brand>span b{color:#ff7a32}
+.neo-nav a:hover{color:#ffb15c}
+.neo-header-cta,.neo-nav-mobile{border-color:#ff6b2580;background:#ff6b2518}
+.neo-header-cta:hover{background:#ff6b25;box-shadow:0 0 32px #ff6b2566;color:#140a05}
+.neo-eyebrow>span,.neo-hero-foot i{background:#ff6b25;box-shadow:0 0 14px #ff6b25}
+.neo-hero-glow{background:radial-gradient(circle,#ff6b2538,transparent 70%)}
+.neo-hero-grid{background-image:linear-gradient(#ffb15c09 1px,transparent 1px),linear-gradient(90deg,#ffb15c09 1px,transparent 1px)}
+.neo-hero h1 span,.neo-section-heading h2 span,.neo-devices-copy h2 span,.neo-final h2 span{
+  background:linear-gradient(100deg,#ff6b25 5%,#ffb15c 90%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.neo-button-blue{background:linear-gradient(115deg,#ff6b25,#ff9b4a);color:#170b05;box-shadow:0 12px 34px #ff6b2544,inset 0 1px #ffffff55}
+.neo-button-blue:hover{box-shadow:0 16px 44px #ff6b2577}
+.neo-button-line:hover{border-color:#ff8a4e;background:#ff6b2518}
+.neo-scene-orbit{border-color:#ff8a4e35}
+.neo-scene-chip{border-color:#ff8a4e55;background:#100d0be8}
+.neo-scene-chip svg,.neo-scene-chip>span{color:#ff9b4a}
+.neo-window.neo-window-focused{border-color:#ffb15c!important;box-shadow:0 55px 130px #000f,0 0 0 1px #ff8a4e66,0 0 75px #ff6b2577!important}
+.neo-window.neo-window-focused .neo-window-copy em{background:#ff6b25;border-color:#ffb15c;color:#160b05}
+.neo-marquee{border-block-color:#ff6b2526}
+.neo-marquee b{color:#ff8a4e}
+.neo-section-heading>div>small,.neo-project-title small,.neo-service-top>svg,.neo-service-top{color:#ff9b4a}
+.neo-project-meta button:hover,.neo-text-link:hover{color:#ffb15c}
+.neo-service:hover{background:#21140e}
+.neo-service-top span{color:#b18a72}
+.neo-service-arrow,.neo-reason>svg{color:#ff8a4e}
+.neo-why-ring{border-color:#ff6b2544;box-shadow:0 0 70px #ff6b251a,inset 0 0 45px #ff6b251a}
+.neo-why-core{border-color:#ff8a4e66;background:radial-gradient(circle,#482313,#100b08 68%);box-shadow:0 0 85px #ff6b2533,inset 0 0 35px #ff8a4e22}
+.neo-art-orbit-dot{background:#ffb15c;box-shadow:0 0 24px 8px #ff6b2577}
+.neo-process{background:linear-gradient(180deg,#100c09,#080808);border-block-color:#ff6b2520}
+.neo-timeline:before{background:linear-gradient(90deg,#ff6b25,#ffb15c66,#ff6b2522)}
+.neo-step-marker{border-color:#ff8a4e80;background:#1b100a;box-shadow:0 0 28px #ff6b2522}
+.neo-step-marker span,.neo-step>small{color:#ffbd8e}
+.neo-step-marker i{background:#ff9b4a;box-shadow:0 0 15px #ff6b25}
+.neo-devices{background:radial-gradient(ellipse at 73% 48%,#6b2b1138,transparent 42%),#080808}
+.neo-device-glow{background:#ff6b252a}
+.neo-device-tag{background:#1a100b;border-color:#ff8a4e66;color:#ffd0ad}
+.neo-final{background:radial-gradient(ellipse at center,#6b2b114a,transparent 58%),linear-gradient(180deg,#0d0907,#080808)}
+.neo-final-content>small{color:#ff9b4a}
+.neo-final-orbit{border-color:#ff8a4e25}
+.neo-footer{background:#050505}
+.neo-modal{border-color:#ff8a4e66;background:#100d0b}
+.neo-modal-visual>small,.neo-modal-info small{color:#ffb15c}
+.neo-modal-cta,.neo-modal-info>a{background:linear-gradient(110deg,#ff6b25,#ff9b4a);color:#160b05}
+.neo-modal-close{border-color:#ff8a4e66}
+.neo-cursor{border-color:#ffb15c;background:#ff6b2522;box-shadow:0 0 18px #ff6b2555}
+.neo-site:has(a:hover) .neo-cursor,.neo-site:has(button:hover) .neo-cursor{background:#ff6b2538}
+
+/* Catálogo em formato de janelas de sites abertos: retangulares e panorâmicas */
+.neo-project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 28px}
+.neo-project-card{min-width:0}
+.neo-project-visual{
+  height:auto;
+  min-height:0;
+  aspect-ratio:16/10;
+  border:1px solid #ffffff2b;
+  background-color:#15100d;
+  background-position:center;
+  background-size:cover;
+  box-shadow:0 18px 50px #0009;
+}
+/* Barra superior de navegador, sem moldura externa exagerada */
+.neo-project-visual:before{
+  content:"";
+  position:absolute;
+  z-index:2;
+  top:0;left:0;right:0;height:31px;
+  background:
+    radial-gradient(circle at 15px 15px,#ff7650 0 3px,transparent 3.5px),
+    radial-gradient(circle at 29px 15px,#ffbd68 0 3px,transparent 3.5px),
+    radial-gradient(circle at 43px 15px,#a7a7a7 0 3px,transparent 3.5px),
+    linear-gradient(90deg,#171412,#24201d);
+  border-bottom:1px solid #ffffff24;
+  box-shadow:0 4px 14px #0005;
+  pointer-events:none;
+}
+.neo-project-top{top:47px;left:22px;right:22px}
+.neo-project-top b{border-color:#ffb15c80;background:#120b08aa}
+.neo-project-title{bottom:34px}
+.neo-project-title small{color:#ffbd8e}
+.neo-project-open{color:#ffd0ad}
+.neo-project-card-focused{
+  z-index:20;
+  transform:translateY(-15px) scale(1.09);
+  filter:brightness(1.12);
+}
+.neo-project-card-focused .neo-project-visual{
+  transform:scale(1.025)!important;
+  border-color:#ffb15c!important;
+  box-shadow:0 38px 85px #000e,0 0 0 1px #ff8a4e77,0 0 48px #ff6b2555!important;
+}
+.neo-project-visual:focus-visible{outline:2px solid #ffb15c;outline-offset:5px}
+@media(hover:hover) and (pointer:fine){
+  .neo-project-card:hover{z-index:20;transform:translateY(-15px) scale(1.09);filter:brightness(1.12)}
+  .neo-project-card:hover .neo-project-visual{
+    transform:scale(1.025)!important;border-color:#ffb15c!important;
+    box-shadow:0 38px 85px #000e,0 0 0 1px #ff8a4e77,0 0 48px #ff6b2555!important;
+  }
+}
+@media(max-width:760px){
+  .neo-project-grid{grid-template-columns:1fr;gap:30px}
+  .neo-project-visual{aspect-ratio:16/10}
+  .neo-project-top{top:43px}
+  .neo-project-card-focused{transform:translateY(-7px) scale(1.045)}
+  .neo-project-card-focused .neo-project-visual{transform:scale(1.01)!important}
+  .neo-project-title{bottom:25px}
+}
+@media(max-width:420px){
+  .neo-project-visual{aspect-ratio:4/3}
+  .neo-project-title strong{font-size:29px}
+}
