@@ -1,0 +1,605 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=Paytone+One&display=swap');
+:root{--red:#e83b22;--yellow:#ffc928;--orange:#f07824;--dark:#191714;--cream:#fff3dd;--paper:#f8eedb;--ink:#211b16;--muted:#776c60;--display:'Paytone One',sans-serif;--cond:'Oswald',sans-serif;--body:'DM Sans',sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body)}button,a{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}main{overflow:hidden}.announcement{height:30px;background:var(--yellow);display:grid;place-items:center;font-size:9px;font-weight:900;letter-spacing:1.5px;color:#38230d}.nav{height:78px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;background:#fff3dded;backdrop-filter:blur(14px);box-shadow:0 5px 20px #28190d0a}.brand{display:flex;align-items:center;gap:9px;font:700 21px/.9 var(--cond)}.brand img{width:49px;height:49px;border-radius:50%;object-fit:cover;border:2px solid var(--red)}.brand b{color:var(--red)}.brand small{display:block;font:800 7px var(--body);letter-spacing:1.8px;margin-top:6px}.nav nav{display:flex;gap:28px;font-size:11px;font-weight:800}.nav nav a:hover{color:var(--red)}.cartbtn{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #2a211a40;border-radius:30px;background:transparent;font-size:10px;font-weight:900}.cartbtn b,.float-cart b{background:var(--red);color:white;border-radius:50%;min-width:21px;height:21px;display:grid;place-items:center}.hero{min-height:680px;position:relative;background:radial-gradient(ellipse at 75% 45%,#ff9b383b,transparent 42%),linear-gradient(120deg,#d92d1e,#f04b26 60%,#d52a1c);color:#fff5df;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:55px 8% 80px}.hero-copy{position:relative;z-index:2;max-width:600px}.hero-copy>label,.heading label,.builder-intro>label,.cta>label{font-size:10px;font-weight:900;letter-spacing:2px;color:#ffe1a4}.hero h1{font:clamp(46px,6vw,82px)/.99 var(--display);letter-spacing:-3px;margin:23px 0}.hero h1 em,.heading h2 em,.builder-intro h2 em,.story-copy h3 em,.cta h2 em{font-style:normal;color:var(--yellow)}.hero-copy>p{max-width:400px;color:#ffe6d5;font-size:14px;line-height:1.8}.actions{display:flex;align-items:center;gap:22px;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--yellow);color:#281b0b;border:0;padding:15px 20px;font-size:10px;font-weight:900;letter-spacing:.7px;border-radius:4px 14px 4px 14px;transition:.25s}.btn:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:0 12px 25px #24100645}.under{font-size:11px;font-weight:800;border-bottom:1px solid #fff8;padding-bottom:5px}.proof{margin-top:48px;font-size:11px;color:#ffe3cf}.hero-art{position:relative;min-height:490px;display:grid;place-items:center;perspective:900px}.hero-pizza{width:min(43vw,510px);aspect-ratio:1;object-fit:cover;border-radius:50%;border:10px solid #f8d79b;box-shadow:0 35px 65px #54160e70;transform:rotate(-9deg);animation:floatPizza 6s ease-in-out infinite;z-index:2}.orbit{position:absolute;width:min(47vw,550px);aspect-ratio:1;border:1px dashed #ffdb8c88;border-radius:50%;animation:spin 45s linear infinite}.sticker{position:absolute;z-index:3;background:var(--yellow);color:#33200a;padding:13px 16px;font:700 13px/1.1 var(--cond);box-shadow:5px 7px 0 #711c14;transform:rotate(8deg)}.sticker.top{top:7%;right:0}.sticker.bottom{bottom:8%;left:0;background:#fff0d4;transform:rotate(-9deg)}.sticker b{font-size:19px}.ingredient{position:absolute;z-index:4;font-size:34px;animation:float 5s ease-in-out infinite}.ingredient.one{top:12%;left:7%}.ingredient.two{right:2%;bottom:18%;animation-delay:-2s}.ingredient.three{left:13%;bottom:12%;animation-delay:-1s}.hero-foot{position:absolute;bottom:22px;left:8%;font-size:8px;letter-spacing:2px;color:#ffddc9}.ticker{background:var(--yellow);padding:13px;text-align:center;white-space:nowrap;overflow:hidden;font:700 14px var(--cond);letter-spacing:1.4px;color:#38230d}.section{padding:100px 8%}.menu,.story{background:var(--paper)}.heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:40px}.heading label{color:#974a35}.heading h2,.builder-intro h2{font:clamp(42px,5.4vw,70px)/.98 var(--display);letter-spacing:-2px;margin:16px 0 0}.heading h2 em{color:var(--red)}.heading>p{max-width:320px;color:var(--muted);font-size:13px;line-height:1.8;margin:0 0 5px}.filters{display:flex;gap:8px;margin-bottom:22px}.filters button,.options button{border:1px solid #2c211a35;background:transparent;padding:9px 17px;border-radius:25px;font-size:10px;font-weight:800;color:#69594b}.filters button.selected,.filters button:hover,.options button.active{background:var(--red);color:white;border-color:var(--red)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.pizza-card{background:#fffaf0;padding:9px;box-shadow:0 8px 30px #5b35100c;transition:transform .4s,box-shadow .4s;transform-style:preserve-3d}.pizza-card:hover{transform:translateY(-9px) perspective(900px) rotateX(2deg);box-shadow:0 22px 45px #5b35101c}.food{height:235px;position:relative;overflow:hidden;background:#e6d3b4}.food img{width:100%;height:100%;object-fit:cover;transition:transform .7s}.pizza-card:hover .food img{transform:scale(1.12) rotate(2deg)}.tag{position:absolute;top:12px;right:12px;background:var(--yellow);padding:7px 10px;font-size:8px;font-weight:900;text-transform:uppercase}.food button{position:absolute;right:13px;bottom:13px;width:42px;height:42px;border:0;border-radius:50%;background:var(--red);color:white;display:grid;place-items:center;transition:.25s}.food button:hover{transform:rotate(90deg) scale(1.12)}.pizza-info{display:flex;justify-content:space-between;gap:10px;padding:16px 9px 12px}.pizza-info h3{font:600 20px var(--cond);margin:0 0 6px}.pizza-info p{font-size:10px;line-height:1.6;color:#88796b;margin:0}.pizza-info>b{white-space:nowrap;color:var(--red);font:700 18px var(--cond)}.addline{width:100%;display:flex;justify-content:space-between;align-items:center;padding:12px 9px 7px;border:0;border-top:1px solid #3b2c1d20;background:transparent;color:var(--red);font-size:9px;font-weight:900;letter-spacing:1px}.builder{background:var(--dark);color:var(--cream);display:grid;grid-template-columns:.75fr 1.25fr;gap:5%;align-items:center;position:relative}.builder:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 70%,#e83b2220,transparent 38%);pointer-events:none}.builder-intro{position:relative}.builder-intro h2{margin:20px 0}.builder-intro h2 em{color:var(--yellow)}.builder-intro p{color:#c9b9a4;font-size:13px;line-height:1.8;max-width:300px}.builder-intro>span{display:block;color:var(--yellow);font-size:11px;font-weight:800;margin-top:40px}.builder-box{display:grid;grid-template-columns:.85fr 1.15fr;gap:25px;align-items:center;background:#27231e;border:1px solid #ffffff18;padding:25px}.pizza-preview{text-align:center}.custom-pizza{width:100%;max-width:270px;aspect-ratio:1;border-radius:50%;margin:auto;position:relative;background:radial-gradient(circle,#f5d88e 0 63%,#b87537 64% 69%,#e6b56c 70% 76%,#9b5429 77%);box-shadow:inset 0 0 0 7px #e9bc73,0 20px 45px #0007;animation:spin 50s linear infinite}.custom-pizza:before{content:'';position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle at 30% 30%,#f5e5a1,#edbd52 65%,#d78b35)}.custom-pizza .top{position:absolute;z-index:2;font-size:26px;filter:drop-shadow(0 3px 2px #67300c55)}.top0{top:19%;left:35%}.top1{top:37%;right:18%}.top2{bottom:22%;left:30%}.top3{top:55%;left:15%}.top4{bottom:18%;right:25%}.top5{top:25%;right:32%}.pizza-preview small{display:block;color:var(--yellow);font-size:9px;font-weight:900;letter-spacing:2px;margin-top:20px}.controls{display:flex;flex-direction:column;gap:10px}.controls>label{font-size:9px;font-weight:900;letter-spacing:1.4px;color:#d9a65a;margin-top:6px}.options{display:flex;gap:6px;flex-wrap:wrap}.options button{background:#37312a;border-color:#ffffff18;color:#e9d9c4;padding:9px 11px;border-radius:3px}.options button.active{background:var(--yellow);color:#2a1b0b;border-color:var(--yellow)}.edge{display:flex;align-items:center;gap:8px;color:#f1e1ca!important;font-size:11px!important;letter-spacing:0!important}.edge input{accent-color:var(--yellow)}.edge b{margin-left:auto;color:var(--yellow)}.total-custom{border-top:1px solid #ffffff20;padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:10px}.total-custom small,.total-custom strong{display:block}.total-custom small{font-size:8px;color:#b8a48d;letter-spacing:1px}.total-custom strong{font:700 25px var(--cond);color:var(--yellow);margin-top:3px}.total-custom .btn{font-size:8px;padding:12px}.story-grid{display:grid;grid-template-columns:1.15fr .8fr 1fr;gap:18px;align-items:stretch}.story-img{position:relative;min-height:400px;overflow:hidden}.story-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}.story-img:hover img{transform:scale(1.06)}.story-img>b{position:absolute;bottom:14px;left:14px;background:var(--yellow);padding:9px 12px;font-size:8px;letter-spacing:1px}.story-last{margin-top:60px;min-height:340px}.story-copy{background:var(--red);color:white;padding:30px 24px;display:flex;flex-direction:column;justify-content:center}.story-copy svg{color:var(--yellow);margin-bottom:20px}.story-copy h3{font:clamp(25px,3vw,38px)/1.05 var(--display);margin:0 0 15px}.story-copy h3 em{color:var(--yellow)}.story-copy p{font-size:11px;line-height:1.8;color:#ffe0d1}.story-copy a{font-size:9px;font-weight:900;letter-spacing:1px;margin-top:12px}.combos{background:var(--red);color:white}.combos .heading>p{color:#ffddce}.combos .heading h2 em{color:var(--yellow)}.combo-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px}.combo,.combo-feature{min-height:320px;background:#fff0d7;color:var(--ink);padding:25px;display:flex;flex-direction:column;align-items:flex-start;position:relative;overflow:hidden}.combo>span{font-size:37px;margin-bottom:15px}.combo label,.combo-feature label{font-size:8px;font-weight:900;letter-spacing:1.5px;color:#98754e}.combo h3,.combo-feature h3{font:700 34px/.95 var(--display);margin:14px 0 10px}.combo p,.combo-feature p{font-size:11px;color:#756758}.combo strong{font:700 27px var(--cond);color:var(--red);margin-top:auto}.combo button,.combo-feature button{border:0;background:transparent;color:var(--red);font-size:9px;font-weight:900;padding:13px 0 0}.combo-feature{justify-content:flex-end;padding:0;background:#241d17;color:white;min-height:380px}.combo-feature:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#140d09ed,transparent 80%)}.combo-feature>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}.combo-feature:hover>img{transform:scale(1.06)}.combo-feature>div{position:relative;z-index:1;padding:25px}.combo-feature label,.combo-feature button{color:var(--yellow)}.combo-feature h3{font-size:43px}.combo-price{position:absolute;right:17px;top:17px;z-index:2;background:var(--yellow);color:#291a0c;padding:11px 14px;font:700 23px var(--cond);transform:rotate(5deg)}.cta{text-align:center;background:var(--dark);color:white;padding:95px 20px}.cta>div{font-size:36px;color:var(--yellow);margin-bottom:15px}.cta h2{font:clamp(42px,6vw,74px)/.98 var(--display);margin:20px 0}.cta h2 em{color:var(--yellow)}.cta p{font-size:13px;color:#c8b8a4;margin-bottom:26px}footer{background:#12110f;color:#f9ecd8;padding:50px 8% 18px}.footer-grid{display:grid;grid-template-columns:1.2fr 1.2fr 1fr .8fr;gap:30px;padding-bottom:40px}.footer-grid h4{font:700 13px var(--cond);color:var(--yellow);letter-spacing:1.5px;margin:0 0 13px}.footer-grid p{font-size:10px;line-height:1.8;color:#aa9c89;max-width:220px}.footer-grid>div:last-child a{display:flex;align-items:center;gap:8px;font-size:11px;margin-bottom:12px;color:#d9c8b2}.copyright{border-top:1px solid #ffffff20;padding-top:18px;color:#827666;font-size:8px;letter-spacing:1px}.float-cart{display:none;position:fixed;bottom:17px;right:17px;z-index:30;background:var(--yellow);border:0;border-radius:40px;padding:12px 16px;align-items:center;gap:9px;font-size:11px;font-weight:900;box-shadow:0 10px 30px #0003}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:50;background:#1d2119;color:#fff5df;padding:13px 20px;border-radius:30px;display:flex;gap:9px;align-items:center;font-size:11px;font-weight:700;white-space:nowrap}.toast svg{color:var(--yellow)}.backdrop{position:fixed;inset:0;background:#100b08aa;z-index:60;display:flex;justify-content:flex-end;backdrop-filter:blur(4px)}.drawer{width:min(460px,100%);height:100%;background:var(--paper);padding:25px;display:flex;flex-direction:column;box-shadow:-15px 0 50px #0003;animation:slide .3s}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2d211c24;padding-bottom:18px}.drawer-head small{font-size:8px;letter-spacing:2px;color:var(--red);font-weight:900}.drawer-head h3{font:700 25px var(--display);margin:5px 0}.drawer-head button{border:0;background:transparent}.empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.empty span{font-size:55px}.empty h3{font:700 22px var(--display);margin:18px 0 6px}.empty p{font-size:12px;color:#817364}.items{overflow:auto;flex:1;padding:10px 0}.item{display:flex;gap:13px;padding:16px 0;border-bottom:1px solid #2d211c1a}.item>span{width:44px;height:44px;border-radius:50%;background:#f1dcb9;display:grid;place-items:center;font-size:22px;flex:none}.item>div{flex:1;min-width:0}.item b{display:block;font-size:11px;line-height:1.5}.item strong{display:block;color:var(--red);font:700 16px var(--cond);margin:4px 0}.qty{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:800}.qty button{width:24px;height:24px;border:1px solid #392b1e33;background:transparent;border-radius:50%;display:grid;place-items:center}.qty .remove{margin-left:auto;border:0;color:#a54a38;width:auto}.note-label{font-size:9px;font-weight:900;letter-spacing:1.5px;color:#8d6c45;margin:15px 0 8px}.drawer textarea{width:100%;height:68px;resize:vertical;border:1px solid #392b1e25;background:#fffaf1;padding:11px;font:11px var(--body)}.sum{display:flex;justify-content:space-between;padding:16px 0 5px;font-size:12px}.sum b{font:700 23px var(--cond);color:var(--red)}.delivery{font-size:9px;color:#8a7a68;margin:0 0 13px}.checkout{width:100%;background:var(--red);color:white}.drawer-foot{text-align:center;font-size:8px;letter-spacing:1.5px;color:#9a866c;padding-top:16px}.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}.reveal.show{opacity:1;transform:translateY(0)}@keyframes floatPizza{0%,100%{transform:translateY(0) rotate(-9deg)}50%{transform:translateY(-13px) rotate(-6deg)}}@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-17px) rotate(12deg)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes slide{from{transform:translateX(100%)}to{transform:translateX(0)}}@media(max-width:1000px){.nav{padding:0 4%}.nav nav{gap:14px}.section{padding:80px 6%}.pizza-grid{gap:12px}.food{height:190px}.builder{grid-template-columns:1fr;gap:30px}.story-grid{grid-template-columns:1fr 1fr}.story-last{display:none}}@media(max-width:700px){.announcement{font-size:7px;letter-spacing:.8px}.nav{height:66px;padding:0 15px}.brand{font-size:17px}.brand img{width:41px;height:41px}.brand small{font-size:6px}.nav nav{display:none}.cartbtn{padding:8px 10px}.hero{min-height:810px;display:flex;flex-direction:column;align-items:stretch;padding:60px 22px 65px}.hero h1{font-size:clamp(47px,12.5vw,70px);letter-spacing:-2px;margin:18px 0}.hero-copy>p{font-size:13px}.actions{gap:14px;flex-wrap:wrap}.btn{padding:14px 15px;font-size:9px}.proof{margin-top:25px;font-size:10px}.hero-art{min-height:350px;margin-top:20px}.hero-pizza{width:min(78vw,360px);border-width:8px}.orbit{width:85vw}.sticker{font-size:10px;padding:10px}.sticker.top{top:1%}.sticker.bottom{bottom:1%}.ingredient{font-size:25px}.hero-foot{left:22px;font-size:7px}.section{padding:70px 19px}.heading{display:block;margin-bottom:28px}.heading h2,.builder-intro h2{font-size:46px}.heading>p{margin-top:16px;font-size:12px}.grid{grid-template-columns:1fr 1fr;gap:10px}.pizza-card{padding:6px}.food{height:155px}.pizza-info{display:block;padding:11px 6px}.pizza-info h3{font-size:16px}.pizza-info p{font-size:9px;min-height:43px}.pizza-info>b{display:block;margin-top:7px}.tag{font-size:7px;padding:6px}.food button{width:34px;height:34px}.addline{font-size:7px;padding:10px 5px 6px}.builder{padding:70px 19px}.builder-box{grid-template-columns:1fr;padding:18px 13px;gap:23px}.custom-pizza{max-width:220px}.total-custom{align-items:flex-start;flex-direction:column}.total-custom .btn{width:100%}.story-grid{grid-template-columns:1fr;gap:12px}.story-img{min-height:290px}.story-copy{padding:26px;min-height:280px}.combo-grid{grid-template-columns:1fr 1fr;gap:9px}.combo-feature{grid-column:1/-1;min-height:340px}.combo{min-height:250px;padding:16px}.combo h3{font-size:26px}.combo p{font-size:10px}.combo strong{font-size:23px}.combo>span{font-size:30px}.combo label{font-size:7px}.cta{padding:75px 18px}.cta h2{font-size:46px}footer{padding:40px 20px 17px}.footer-grid{grid-template-columns:1fr 1fr;gap:25px 16px}.copyright{font-size:7px}.float-cart{display:flex}.toast{bottom:78px}.drawer{padding:19px}}@media(max-width:370px){.grid,.combo-grid{grid-template-columns:1fr}.combo-feature{grid-column:auto}.food{height:210px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+/* Pizza protagonista: sai do hero e viaja até o centro do cardápio. */
+.hero-art{isolation:isolate}
+.hero-pizza{visibility:hidden}
+.hero-ingredients{position:absolute;inset:5%;z-index:5;pointer-events:none}
+.hero-ingredients i{position:absolute;display:grid;place-items:center;width:54px;height:54px;border:1px solid #fff5d866;border-radius:50%;background:#fff2d51c;backdrop-filter:blur(5px);font-style:normal;font-size:27px;box-shadow:0 12px 30px #641b1433;animation:ingredientDrift 5.5s ease-in-out infinite}
+.hero-ingredients i:nth-child(1){top:9%;left:9%;animation-delay:-1s}
+.hero-ingredients i:nth-child(2){top:24%;right:4%;animation-delay:-2.5s}
+.hero-ingredients i:nth-child(3){right:9%;bottom:12%;animation-delay:-.5s}
+.hero-ingredients i:nth-child(4){left:1%;bottom:28%;animation-delay:-3s}
+.hero-ingredients i:nth-child(5){left:37%;top:0;animation-delay:-1.8s}
+.menu-pizza-target{height:245px;margin:0 auto 12px;max-width:700px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;position:relative;border-top:1px solid #a84d3020;border-bottom:1px solid #a84d3020;background:radial-gradient(ellipse at center,#edb65a35,transparent 66%)}
+.menu-pizza-target:before,.menu-pizza-target:after{content:"✳";position:absolute;color:var(--red);font-size:25px;opacity:.55}
+.menu-pizza-target:before{left:12%;top:25%}
+.menu-pizza-target:after{right:12%;bottom:20%}
+.menu-pizza-target span{font:700 11px var(--cond);letter-spacing:3px;color:var(--red)}
+.menu-pizza-target small{font-size:8px;font-weight:900;letter-spacing:2px;color:#8b7761}
+.scroll-pizza{position:fixed;left:0;top:0;width:1px;height:1px;z-index:15;pointer-events:none;border-radius:50%;overflow:hidden;will-change:top,left,width,height;filter:drop-shadow(0 22px 25px #3d1c1266)}
+.scroll-pizza img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;border:8px solid #f8d79b;animation:slowPizzaSpin 28s linear infinite}
+@keyframes slowPizzaSpin{to{transform:rotate(360deg)}}
+@keyframes ingredientDrift{0%,100%{transform:translate3d(0,0,0) rotate(-8deg)}50%{transform:translate3d(9px,-18px,28px) rotate(12deg)}}
+@media(max-width:700px){.hero-ingredients i{width:42px;height:42px;font-size:22px}.menu-pizza-target{height:205px;margin-bottom:8px}.scroll-pizza img{border-width:6px}}
+@media(prefers-reduced-motion:reduce){.hero-pizza{visibility:visible}.scroll-pizza{display:none}.hero-ingredients i{animation:none}}
+
+/* NOVA DIREÇÃO VISUAL — cores elétricas, contraste e vitrines flutuantes */
+:root{--red:#ff321f;--yellow:#ffe000;--orange:#ff7417;--dark:#17133b;--cream:#fff8e9;--paper:#fff0d2;--ink:#21143b;--muted:#655875}
+body{background:var(--paper);color:var(--ink)}
+.announcement{background:#ffe000;color:#21143b}
+.nav{background:#fff0d2ed;box-shadow:0 8px 30px #28104412}
+.brand b,.nav nav a:hover{color:#ff321f}
+.hero{background:radial-gradient(ellipse at 75% 42%,#ffdf00 0,transparent 27%),radial-gradient(ellipse at 90% 90%,#ff7b17 0,transparent 38%),linear-gradient(125deg,#ff321f 0%,#f51e55 55%,#7228cf 100%)}
+.hero h1 em{color:#ffe000;text-shadow:4px 5px 0 #8d174d55}
+.hero-copy>label{color:#fff0a3}
+.hero-copy>p{color:#fff4e8}
+.btn{background:#ffe000;color:#21143b;box-shadow:5px 5px 0 #21143b}
+.btn:hover{box-shadow:8px 10px 0 #21143b}
+.orbit{border:2px dashed #fff2a899}
+.hero-pizza{border:10px solid #ffe000;box-shadow:0 30px 0 -15px #241343,0 38px 70px #2c0b4777}
+.sticker{background:#ffe000;color:#21143b;box-shadow:6px 7px 0 #25113e}
+.sticker.bottom{background:#fff8e9}
+.ticker{background:#ffe000;color:#21143b}
+.menu,.story{background:#fff0d2}
+.heading label{color:#e52b45}
+.heading h2 em{color:#ff321f}
+.filters button.selected,.filters button:hover{background:#ff321f;border-color:#ff321f}
+.pizza-card{background:#fffaf0;border:2px solid #25143b12;border-radius:18px;overflow:hidden;box-shadow:8px 9px 0 #2a174015}
+.pizza-card:hover{box-shadow:10px 14px 0 #ff321f55}
+.tag{background:#ffe000;color:#21143b;border-radius:20px}
+.food button{background:#ff321f;box-shadow:0 4px 0 #8e1538}
+.addline{color:#ff321f}
+.builder{background:radial-gradient(circle at 85% 20%,#6e2edb 0,transparent 30%),linear-gradient(125deg,#17133b,#29206a);color:#fff8e9}
+.builder:before{background:radial-gradient(circle at 15% 75%,#ff321f55,transparent 40%),radial-gradient(circle at 80% 85%,#ffdf0030,transparent 28%)}
+.builder-box{background:#ffffff12;border:1px solid #ffffff35;border-radius:22px;box-shadow:0 25px 70px #08051f66;backdrop-filter:blur(14px)}
+.builder-intro h2 em,.total-custom strong,.pizza-preview small{color:#ffe000}
+.controls>label{color:#ff9c4b}
+.options button.active{background:#ffe000;color:#21143b;border-color:#ffe000}
+.story-copy{background:linear-gradient(145deg,#ff321f,#e51d67);border-radius:16px}
+.story-img{border-radius:16px;overflow:hidden}
+.story-img>b{background:#ffe000;border-radius:20px}
+.combos{background:linear-gradient(125deg,#ff321f,#e51d67 65%,#762ad0)}
+.combo,.combo-feature{border-radius:18px}
+.combo strong{color:#ff321f}
+.combo-feature{box-shadow:0 14px 0 #681b48}
+.combo-price{background:#ffe000;border-radius:8px}
+.cta{background:radial-gradient(circle at 50% 0,#6333bd,#17133b 60%);color:white}
+.cta h2 em{color:#ffe000}
+footer{background:#100d2b}
+.footer-grid h4{color:#ffe000}
+.float-cart{background:#ffe000;color:#21143b;box-shadow:0 7px 0 #21143b}
+.drawer{background:#fff0d2}
+.checkout{background:#ff321f}
+.toast{background:#21143b;border:1px solid #ffe000}
+.menu-pizza-target{background:radial-gradient(ellipse at center,#ffbd273b,transparent 68%);border-color:#ff321f30}
+.menu-pizza-target span{color:#ff321f}
+.scroll-pizza img{border:9px solid #ffe000;box-shadow:0 0 0 5px #ff321f}
+.cartbtn{border-color:#21143b55}
+.cartbtn b,.float-cart b{background:#ff321f;color:white}
+.flavor-selector{position:absolute;z-index:8;right:-7%;bottom:-5%;width:min(340px,75%);display:grid;gap:9px;perspective:900px}
+.flavor-choice{display:flex;align-items:center;gap:11px;text-align:left;padding:8px 12px 8px 8px;border:1px solid #ffffff80;border-radius:15px;background:#fff8e9ed;color:#21143b;box-shadow:7px 8px 0 #21143b55,0 14px 30px #37104435;backdrop-filter:blur(12px);transition:transform .28s,box-shadow .28s,background .28s;cursor:pointer}
+.flavor-choice:nth-child(2){transform:translateX(-17px) rotate(-2deg)}
+.flavor-choice:nth-child(3){transform:translateX(5px) rotate(2deg)}
+.flavor-choice:hover,.flavor-choice:focus-visible,.flavor-choice.active{transform:translateX(-18px) translateY(-5px) rotate(0) scale(1.04);background:#ffe000;box-shadow:10px 12px 0 #21143b77;outline:none}
+.flavor-choice img{width:48px;height:48px;object-fit:cover;border-radius:50%;border:3px solid #ff321f}
+.flavor-choice span{display:flex;flex-direction:column;gap:3px;flex:1}
+.flavor-choice b{font:700 15px var(--cond);text-transform:uppercase}
+.flavor-choice small{font-size:9px;color:#655875}
+.flavor-choice i{font-style:normal;font-size:18px;font-weight:900;color:#ff321f}
+.hero-art{overflow:visible}
+.hero-ingredients i{background:#fff8e9aa;border:2px solid #ffe000;box-shadow:0 10px 30px #27103c55}
+@media(max-width:700px){
+ .hero{background:radial-gradient(ellipse at 50% 60%,#ffdf00 0,transparent 30%),linear-gradient(145deg,#ff321f,#e51d67 65%,#7028c9)}
+ .hero-art{min-height:440px;margin-top:10px}
+ .flavor-selector{right:0;bottom:-5%;width:min(300px,88%)}
+ .flavor-choice{padding:6px 9px 6px 6px;gap:8px}
+ .flavor-choice img{width:42px;height:42px}
+ .flavor-choice b{font-size:13px}
+ .flavor-choice small{font-size:8px}
+ .flavor-choice:nth-child(2){transform:translateX(-8px) rotate(-1deg)}
+ .flavor-choice:nth-child(3){transform:translateX(4px) rotate(1deg)}
+ .flavor-choice:hover,.flavor-choice:focus-visible,.flavor-choice.active{transform:translateY(-4px) scale(1.02)}
+ .hero-pizza{border-width:7px}
+}
+@media(prefers-reduced-motion:reduce){.flavor-choice,.pizza-card{transition:none}}
+
+/* EXPERIÊNCIA HERO 3D — três pizzas orbitando e a escolhida no centro */
+.hero-art{isolation:isolate;overflow:visible;perspective:1200px}
+.hero-pizza{visibility:visible}
+.pizza-stage{position:relative;width:min(48vw,570px);height:min(43vw,500px);min-height:390px;display:grid;place-items:center;transform-style:preserve-3d}
+.pizza-stage-glow{position:absolute;width:64%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffe00088 0%,#ff742f44 42%,transparent 72%);filter:blur(22px);animation:stagePulse 4s ease-in-out infinite}
+.pizza-orbit-card{position:absolute;top:50%;left:50%;width:clamp(145px,18vw,220px);aspect-ratio:1.12/1;padding:0;border:0;background:transparent;color:#21143b;cursor:pointer;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.85,.2,1),filter .5s,opacity .5s;will-change:transform;filter:drop-shadow(0 22px 18px #21133b55);animation:pizzaHover 5s ease-in-out infinite}
+.pizza-orbit-card img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:8px solid #ffe000;box-shadow:inset 0 0 0 3px #fff8e9,0 0 0 4px #ff321f,0 22px 45px #21133b55;transition:transform .55s,border-color .4s,box-shadow .55s}
+.pizza-orbit-card .pizza-orbit-label{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%) translateZ(28px);display:flex;flex-direction:column;align-items:center;gap:2px;min-width:125px;padding:8px 13px;border-radius:12px;background:#fff8e9ed;border:1px solid #fff;box-shadow:0 8px 20px #21133b35;opacity:0;transition:opacity .3s,transform .45s;pointer-events:none}
+.pizza-orbit-card .pizza-orbit-label b{font:700 13px var(--cond);text-transform:uppercase;white-space:nowrap}
+.pizza-orbit-card .pizza-orbit-label small{font-size:8px;color:#655875;white-space:nowrap}
+.pizza-orbit-card.flavor-left{transform:translate(-125%,-45%) rotateY(24deg) rotateZ(-13deg) scale(.78) translateZ(-70px);z-index:1;animation-delay:-1.5s}
+.pizza-orbit-card.flavor-center{transform:translate(-50%,-50%) scale(.88) translateZ(0);z-index:2;animation-delay:-3s}
+.pizza-orbit-card.flavor-right{transform:translate(25%,-44%) rotateY(-24deg) rotateZ(13deg) scale(.78) translateZ(-70px);z-index:1;animation-delay:-2.2s}
+.pizza-orbit-card.active{transform:translate(-50%,-50%) rotateY(0) rotateZ(-5deg) scale(1.24) translateZ(100px);z-index:5;filter:drop-shadow(0 34px 25px #21133b77)}
+.pizza-orbit-card.active img{border-color:#fff8e9;box-shadow:0 0 0 5px #ffe000,0 0 0 10px #ff321f88,0 30px 65px #21133b77;transform:rotate(5deg)}
+.pizza-orbit-card.active .pizza-orbit-label{opacity:1;transform:translateX(-50%) translateY(8px) translateZ(45px)}
+.pizza-orbit-card:not(.active):hover{z-index:6;transform:translate(-50%,-50%) rotateZ(-5deg) scale(1.12) translateZ(80px);filter:drop-shadow(0 35px 25px #21133b77)}
+.pizza-orbit-card:focus-visible{outline:3px solid #fff8e9;outline-offset:8px;border-radius:50%}
+.pizza-orbit-card.active .hero-pizza{visibility:visible}
+.hero-ingredients{z-index:7}
+.hero-ingredients i{transform:translateZ(45px)}
+.hero-art .sticker{z-index:8}
+.hero-art .ingredient{z-index:8}
+@keyframes pizzaHover{0%,100%{margin-top:0}50%{margin-top:-13px}}
+@keyframes stagePulse{0%,100%{transform:scale(.92);opacity:.7}50%{transform:scale(1.12);opacity:1}}
+/* Relevo e profundidade nas vitrines e cartões ao longo da página */
+.pizza-card,.combo,.builder-box,.story-img,.menu-pizza-target{transform-style:preserve-3d;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.pizza-card:hover{transform:translateY(-12px) rotateX(3deg) scale(1.025);box-shadow:0 25px 45px #27113b28,10px 12px 0 #ff321f55}
+.combo:hover{transform:translateY(-9px) rotateX(2deg) scale(1.02);box-shadow:0 25px 45px #21133b35}
+.story-img:hover{transform:translateY(-7px) rotateY(-2deg)}
+.menu-pizza-target:hover{transform:scale(1.015);box-shadow:inset 0 0 40px #ffb52b22}
+.btn,.cartbtn,.filters button,.options button,.addline{transition:transform .25s,box-shadow .25s,background .25s}
+.filters button:hover,.options button:hover{transform:translateY(-3px) scale(1.04)}
+@media(max-width:700px){
+ .pizza-stage{width:100%;height:350px;min-height:350px;margin-top:0}
+ .pizza-orbit-card{width:clamp(112px,34vw,155px)}
+ .pizza-orbit-card img{border-width:6px}
+ .pizza-orbit-card.flavor-left{transform:translate(-120%,-42%) rotateY(20deg) rotateZ(-12deg) scale(.75) translateZ(-45px)}
+ .pizza-orbit-card.flavor-center{transform:translate(-50%,-50%) scale(.83)}
+ .pizza-orbit-card.flavor-right{transform:translate(20%,-42%) rotateY(-20deg) rotateZ(12deg) scale(.75) translateZ(-45px)}
+ .pizza-orbit-card.active{transform:translate(-50%,-50%) rotateZ(-4deg) scale(1.16) translateZ(65px)}
+ .pizza-orbit-card .pizza-orbit-label{bottom:-20px;min-width:110px;padding:7px 10px}
+ .pizza-orbit-card .pizza-orbit-label b{font-size:11px}
+ .pizza-orbit-card .pizza-orbit-label small{font-size:7px}
+ .hero-ingredients{inset:0}
+ .hero-ingredients i{width:36px;height:36px;font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){.pizza-orbit-card,.pizza-stage-glow{animation:none}.pizza-orbit-card{transition:none}}
+
+
+/* IDENTIDADE VISUAL DARK + RED — Forno de Lenha */
+:root{--red:#ff1717;--yellow:#ff2929;--orange:#ff4b24;--dark:#080808;--cream:#f7f4f2;--paper:#101010;--ink:#f7f4f2;--muted:#b7aaa7}
+html,body{background:#090909!important;color:#f7f4f2}
+.announcement{background:#ff1717!important;color:#fff!important}
+.nav{background:#090909ed!important;color:#fff;border-bottom:1px solid #ff171744;box-shadow:0 8px 35px #0009}
+.brand b,.nav nav a:hover{color:#ff1717!important}
+.brand img{border-color:#ff1717!important;box-shadow:0 0 18px #ff171766}
+.nav nav a{color:#f7f4f2}
+.cartbtn{color:#fff;border-color:#ffffff55}
+.cartbtn b,.float-cart b{background:#fff;color:#ff1717}
+.hero{background:radial-gradient(ellipse at 76% 42%,#ff171744 0,transparent 32%),radial-gradient(ellipse at 15% 90%,#8f000033,transparent 42%),linear-gradient(125deg,#050505 0%,#170707 55%,#080808 100%)!important;color:#fff}
+.hero h1 em,.heading h2 em,.builder-intro h2 em,.story-copy h3 em,.cta h2 em{color:#ff1717!important;text-shadow:0 0 28px #ff171755}
+.hero-copy>label,.heading label,.builder-intro>label,.cta>label{color:#ff5555!important}
+.hero-copy>p,.proof{color:#e0d4d2}
+.hero-pizza{border-color:#ff1717!important;box-shadow:0 0 0 5px #080808,0 0 0 9px #ff1717,0 35px 80px #000!important}
+.orbit{border-color:#ff171788!important}
+.pizza-stage-glow{background:radial-gradient(circle,#ff171766 0%,#8c000044 42%,transparent 72%)!important}
+.pizza-orbit-card img{border-color:#ff1717!important;box-shadow:inset 0 0 0 3px #111,0 0 0 3px #ff1717,0 22px 45px #000b!important}
+.pizza-orbit-card.active img{border-color:#fff!important;box-shadow:0 0 0 5px #ff1717,0 0 0 10px #ffffff33,0 30px 70px #000!important}
+.pizza-orbit-label{background:#111!important;border:1px solid #ff1717!important;color:#fff!important}
+.pizza-orbit-label small{color:#c9b9b9!important}
+.sticker{background:#ff1717!important;color:#fff!important;box-shadow:6px 7px 0 #fff!important}
+.sticker.bottom{background:#fff!important;color:#111!important}
+.ingredient{filter:drop-shadow(0 5px 10px #000)}
+.hero-ingredients i{background:#161616cc!important;border-color:#ff1717!important;box-shadow:0 10px 30px #000!important}
+.ticker{background:#ff1717!important;color:#fff!important}
+.menu,.story{background:#0b0b0b!important;color:#fff}
+.heading>p{color:#c2b8b6}
+.menu-pizza-target{background:radial-gradient(ellipse at center,#ff17172b,transparent 68%)!important;border-color:#ff171755!important}
+.menu-pizza-target span{color:#ff3333!important}
+.menu-pizza-target small{color:#b7a8a8!important}
+.menu-pizza-target:before,.menu-pizza-target:after{color:#ff1717}
+.filters button{background:#171717!important;color:#fff!important;border:1px solid #ffffff33!important}
+.filters button.selected,.filters button:hover{background:#ff1717!important;color:#fff!important;border-color:#ff1717!important}
+.pizza-card{background:#151515!important;color:#fff!important;border:1px solid #ffffff1c!important;box-shadow:0 12px 30px #0009!important}
+.pizza-card:hover{border-color:#ff1717!important;box-shadow:0 25px 45px #000,0 0 0 1px #ff1717!important}
+.pizza-info p{color:#c2b8b8!important}
+.pizza-info>b,.addline{color:#ff3333!important}
+.tag{background:#ff1717!important;color:#fff!important}
+.food button{background:#ff1717!important;color:#fff!important;box-shadow:0 4px 0 #850000!important}
+.addline{border-color:#ffffff26!important}
+.builder{background:radial-gradient(circle at 85% 20%,#6b0808 0,transparent 32%),linear-gradient(130deg,#050505,#151010 70%,#080808)!important;color:#fff}
+.builder:before{background:radial-gradient(circle at 15% 75%,#ff171733,transparent 40%),radial-gradient(circle at 80% 85%,#8e000033,transparent 28%)!important}
+.builder-box{background:#171313!important;border:1px solid #ff171755!important;box-shadow:0 25px 70px #000!important}
+.controls>label,.total-custom strong,.pizza-preview small{color:#ff3939!important}
+.options button{background:#242020!important;color:#fff!important;border-color:#ffffff22!important}
+.options button.active{background:#ff1717!important;color:#fff!important;border-color:#ff1717!important}
+.edge{color:#fff!important}.edge b{color:#ff3939!important}
+.story-copy{background:linear-gradient(145deg,#ff1717,#790000)!important;color:#fff}
+.story-copy h3 em{color:#fff!important}
+.story-img>b{background:#ff1717!important;color:#fff!important}
+.combos{background:linear-gradient(130deg,#090909,#230707 55%,#090909)!important;color:#fff}
+.combos .heading>p{color:#d4c5c5}
+.combo,.combo-feature{background:#171313!important;color:#fff!important;border:1px solid #ff171744!important;box-shadow:0 15px 35px #0009}
+.combo label,.combo-feature label{color:#ff7777!important}
+.combo p,.combo-feature p{color:#d0c2c2!important}
+.combo strong,.combo button,.combo-feature button{color:#ff3333!important}
+.combo-feature:after{background:linear-gradient(0deg,#080808f2,transparent 85%)!important}
+.combo-price{background:#ff1717!important;color:#fff!important}
+.cta{background:radial-gradient(circle at 50% 0,#5a0808,#090909 62%)!important;color:#fff}
+.cta>div{color:#ff1717!important}
+.cta p{color:#cfc2c2!important}
+footer{background:#050505!important;color:#fff;border-top:1px solid #ff171744}
+.footer-grid h4{color:#ff3333!important}
+.footer-grid p,.footer-grid>div:last-child a{color:#c2b8b8!important}
+.copyright{border-color:#ffffff22!important;color:#857777!important}
+.float-cart{background:#ff1717!important;color:#fff!important;box-shadow:0 7px 0 #850000,0 12px 30px #000!important}
+.drawer{background:#111!important;color:#fff!important}
+.drawer-head{border-color:#ffffff22!important}
+.drawer-head small,.note-label{color:#ff4444!important}
+.drawer textarea{background:#1b1717!important;color:#fff!important;border-color:#ffffff33!important}
+.item{border-color:#ffffff22!important}
+.item>span{background:#2a1717!important}
+.item strong,.sum b{color:#ff3939!important}
+.delivery{color:#c4b5b5!important}
+.checkout{background:#ff1717!important;color:#fff!important}
+.drawer-foot{color:#a89595!important}
+.toast{background:#171010!important;border:1px solid #ff1717!important;color:#fff!important}
+.backdrop{background:#000c!important}
+.btn{background:#ff1717!important;color:#fff!important;box-shadow:5px 5px 0 #fff!important}
+.btn:hover{box-shadow:8px 10px 0 #ff1717!important}
+.hero .btn{background:#ff1717!important;color:#fff!important}
+.flavor-choice{background:#151515ed!important;color:#fff!important;border-color:#ff1717!important;box-shadow:7px 8px 0 #000b,0 14px 30px #0008!important}
+.flavor-choice small{color:#c5b5b5!important}
+.flavor-choice img{border-color:#ff1717!important}
+.flavor-choice i{color:#ff3939!important}
+.flavor-choice:hover,.flavor-choice:focus-visible,.flavor-choice.active{background:#ff1717!important;color:#fff!important;box-shadow:10px 12px 0 #000!important}
+.flavor-choice.active small,.flavor-choice:hover small{color:#fff!important}
+.scroll-pizza img{border-color:#ff1717!important;box-shadow:0 0 0 5px #080808,0 0 0 9px #ff1717!important}
+@media(max-width:700px){.nav{background:#090909f5!important}.hero{background:radial-gradient(ellipse at 50% 60%,#ff171744 0,transparent 32%),linear-gradient(145deg,#050505,#260606 65%,#080808)!important}}
+
+
+/* AJUSTE FINAL — pizza inteira e preenchendo o círculo */
+.pizza-orbit-card{
+  width:clamp(150px,19vw,230px);
+  aspect-ratio:1;
+  border-radius:50%;
+  overflow:visible;
+}
+.pizza-orbit-card img{
+  width:100%;
+  height:100%;
+  aspect-ratio:1;
+  display:block;
+  object-fit:cover;
+  object-position:center center;
+  border:0!important;
+  border-radius:50%;
+  clip-path:circle(50% at 50% 50%);
+  background:#24100e;
+  box-shadow:inset 0 0 0 2px #2a0b0b,0 0 0 4px #ff1717,0 22px 45px #000b!important;
+}
+.pizza-orbit-card.active img{
+  box-shadow:inset 0 0 0 2px #2a0b0b,0 0 0 5px #ff1717,0 0 0 10px #ffffff33,0 30px 70px #000!important;
+}
+.pizza-orbit-card .pizza-orbit-label{
+  z-index:3;
+}
+@media(max-width:700px){
+  .pizza-orbit-card{width:clamp(112px,34vw,155px);aspect-ratio:1}
+  .pizza-orbit-card img{width:100%;height:100%}
+}
+
+
+/* HERO INTERATIVO — apenas as três pizzas, sem elemento que acompanha o scroll */
+.scroll-pizza{display:none!important}
+.pizza-orbit-card{
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;
+  -webkit-user-select:none;
+  z-index:1;
+}
+.pizza-orbit-card.active{
+  z-index:10!important;
+  transform:translate(-50%,-50%) rotateY(0) rotateZ(-5deg) scale(1.24) translateZ(120px);
+}
+.pizza-orbit-card.flavor-left{z-index:2}
+.pizza-orbit-card.flavor-right{z-index:2}
+.pizza-orbit-card:not(.active):hover,
+.pizza-orbit-card:not(.active):focus-visible{
+  z-index:8;
+}
+@media(max-width:700px){
+  .pizza-orbit-card.active{
+    transform:translate(-50%,-50%) rotateZ(-4deg) scale(1.16) translateZ(75px);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .pizza-orbit-card{animation:none!important;transition:transform .15s ease,filter .15s ease!important}
+}
+
+
+/* MOVIMENTO CONTÍNUO E SELEÇÃO POR HOVER/TOQUE — correção final */
+.pizza-stage{isolation:isolate;touch-action:pan-y;overflow:visible}
+.pizza-orbit-card{
+  animation:pizzaFloat 3.2s ease-in-out infinite!important;
+  transition:transform .55s cubic-bezier(.2,.85,.2,1),filter .45s,translate .45s!important;
+  pointer-events:auto;
+  -webkit-tap-highlight-color:transparent;
+}
+.pizza-orbit-card:nth-of-type(2){animation-delay:-1.05s!important}
+.pizza-orbit-card:nth-of-type(3){animation-delay:-2.1s!important}
+@keyframes pizzaFloat{
+  0%,100%{translate:0 0}
+  50%{translate:0 -18px}
+}
+.pizza-orbit-card.flavor-left{
+  transform:translate(-125%,-45%) rotateY(24deg) rotateZ(-13deg) scale(.76) translateZ(-85px)!important;
+  z-index:2!important;
+}
+.pizza-orbit-card.flavor-right{
+  transform:translate(25%,-44%) rotateY(-24deg) rotateZ(13deg) scale(.76) translateZ(-85px)!important;
+  z-index:2!important;
+}
+.pizza-orbit-card.active{
+  transform:translate(-50%,-50%) rotateY(0) rotateZ(-4deg) scale(1.22) translateZ(145px)!important;
+  z-index:20!important;
+  filter:drop-shadow(0 38px 28px #000c)!important;
+}
+.pizza-orbit-card.active img{
+  transform:rotate(4deg) scale(1.025)!important;
+  box-shadow:0 0 0 5px #ff1717,0 0 0 10px #ffffff35,0 35px 75px #000!important;
+}
+.pizza-orbit-card.active .pizza-orbit-label{
+  opacity:1!important;
+  transform:translateX(-50%) translateY(8px) translateZ(45px)!important;
+}
+@media(max-width:700px){
+  .pizza-stage{min-height:350px}
+  .pizza-orbit-card.flavor-left{
+    transform:translate(-120%,-42%) rotateY(20deg) rotateZ(-12deg) scale(.72) translateZ(-55px)!important;
+  }
+  .pizza-orbit-card.flavor-right{
+    transform:translate(20%,-42%) rotateY(-20deg) rotateZ(12deg) scale(.72) translateZ(-55px)!important;
+  }
+  .pizza-orbit-card.active{
+    transform:translate(-50%,-50%) rotateZ(-4deg) scale(1.13) translateZ(90px)!important;
+  }
+}
+
+
+/* ACABAMENTO PREMIUM — aro circular das pizzas do hero */
+.pizza-orbit-card{
+  border-radius:50%!important;
+  isolation:isolate;
+}
+.pizza-orbit-card::before{
+  content:"";
+  position:absolute;
+  inset:-11px;
+  border-radius:50%;
+  border:2px solid #ff2525;
+  background:linear-gradient(145deg,#ffffff28,transparent 38%,#ff171722 75%);
+  box-shadow:
+    0 0 0 3px #080808,
+    0 0 0 5px #ff171766,
+    0 12px 28px #000b,
+    inset 0 0 12px #ffffff18;
+  pointer-events:none;
+  z-index:-1;
+  transition:inset .45s ease,border-color .45s ease,box-shadow .45s ease;
+}
+.pizza-orbit-card::after{
+  content:"";
+  position:absolute;
+  inset:-5px;
+  border-radius:50%;
+  border:1px solid #ffffff9c;
+  opacity:.62;
+  pointer-events:none;
+  z-index:2;
+  transition:inset .45s ease,opacity .45s ease;
+}
+.pizza-orbit-card img{
+  border-radius:50%!important;
+  outline:1px solid #ffffff55;
+  outline-offset:-7px;
+  background:#160b0b;
+}
+.pizza-orbit-card.active::before{
+  inset:-15px;
+  border-color:#fff;
+  box-shadow:
+    0 0 0 3px #080808,
+    0 0 0 6px #ff1717,
+    0 0 24px 8px #ff171788,
+    0 18px 38px #000d,
+    inset 0 0 18px #ffffff30;
+}
+.pizza-orbit-card.active::after{
+  inset:-8px;
+  opacity:1;
+  border-color:#ffbaba;
+}
+.pizza-orbit-card .pizza-orbit-label{
+  border:1px solid #ff4545!important;
+  box-shadow:0 8px 24px #000b,0 0 18px #ff171733!important;
+}
+@media(max-width:700px){
+  .pizza-orbit-card::before{inset:-8px}
+  .pizza-orbit-card.active::before{inset:-11px}
+  .pizza-orbit-card::after{inset:-4px}
+}
+
+
+/* MAIS VIDA + CARDÁPIO MAIS PRÓXIMO DO TOPO */
+.hero{
+  min-height:570px!important;
+  padding-top:38px!important;
+  padding-bottom:58px!important;
+}
+.hero-art{min-height:420px!important}
+.pizza-stage{min-height:390px}
+.section.menu{padding-top:58px!important}
+.menu-pizza-target{height:150px!important;margin-bottom:8px!important}
+.ticker{position:relative;overflow:hidden}
+.ticker::after{
+  content:"✳";
+  position:absolute;right:5%;top:50%;
+  color:#fff;font-size:22px;opacity:.45;
+  transform:translateY(-50%);
+  animation:tickerSpark 2.8s ease-in-out infinite;
+}
+.menu,.story,.combos{position:relative;isolation:isolate}
+.menu::before,.story::before,.combos::before{
+  content:"";
+  position:absolute;z-index:-1;pointer-events:none;
+  width:360px;height:360px;border-radius:50%;
+  background:radial-gradient(circle,#ff17171c,transparent 68%);
+  filter:blur(8px);
+  animation:ambientDrift 11s ease-in-out infinite alternate;
+}
+.menu::before{top:10%;right:-150px}
+.story::before{top:28%;left:-170px;animation-delay:-4s}
+.combos::before{bottom:0;right:-130px;animation-delay:-7s}
+.pizza-card,.combo,.story-img,.builder-box{
+  translate:0 0;
+  animation:cardFloat 6.5s ease-in-out infinite;
+}
+.pizza-card:nth-child(2),.combo:nth-child(2){animation-delay:-2.1s}
+.pizza-card:nth-child(3),.combo:nth-child(3){animation-delay:-4.2s}
+.pizza-card:hover,.combo:hover,.story-img:hover{
+  animation-play-state:paused;
+}
+.custom-pizza{animation:customPizzaTurn 42s linear infinite!important}
+.hero-ingredients i{animation-duration:4.4s!important}
+.ingredient.one{animation-duration:4.8s}
+.ingredient.two{animation-duration:5.7s}
+.ingredient.three{animation-duration:4.3s}
+.sticker{animation:stickerBob 5s ease-in-out infinite}
+.sticker.bottom{animation-delay:-2.5s}
+.btn,.cartbtn,.food button,.addline{will-change:transform}
+@keyframes cardFloat{
+  0%,100%{translate:0 0}
+  50%{translate:0 -7px}
+}
+@keyframes ambientDrift{
+  0%{transform:translate3d(0,0,0) scale(.88);opacity:.55}
+  100%{transform:translate3d(-45px,35px,0) scale(1.15);opacity:1}
+}
+@keyframes tickerSpark{
+  0%,100%{transform:translateY(-50%) rotate(0) scale(.85);opacity:.35}
+  50%{transform:translateY(-65%) rotate(90deg) scale(1.2);opacity:.9}
+}
+@keyframes stickerBob{
+  0%,100%{translate:0 0}
+  50%{translate:0 -9px}
+}
+@keyframes customPizzaTurn{to{transform:rotate(360deg)}}
+@media(max-width:700px){
+  .hero{min-height:690px!important;padding:38px 20px 48px!important}
+  .hero-art{min-height:315px!important;margin-top:8px!important}
+  .pizza-stage{height:315px!important;min-height:315px!important}
+  .section.menu{padding-top:48px!important}
+  .menu-pizza-target{height:115px!important}
+  .pizza-card,.combo,.story-img,.builder-box{animation-duration:7.5s}
+}
+@media(prefers-reduced-motion:reduce){
+  .pizza-card,.combo,.story-img,.builder-box,.sticker,.menu::before,.story::before,.combos::before,.ticker::after{
+    animation:none!important;translate:none!important
+  }
+}
+
+/* EXPERIÊNCIA VIVA NO SITE INTEIRO — sem alterar o banner principal */
+.section.menu{padding-top:28px!important}
+.menu-pizza-target{display:none!important}
+.nav nav a{position:relative;transition:color .25s,transform .25s}
+.nav nav a:hover{transform:translateY(-3px)}
+.nav nav a::after{
+ content:"";position:absolute;left:0;right:100%;bottom:-7px;height:2px;
+ background:#ff1717;transition:right .25s
+}
+.nav nav a:hover::after{right:0}
+.ticker{background-image:linear-gradient(90deg,#ff171700,#ffffff16,#ff171700);background-size:220% 100%;animation:tickerGlow 8s linear infinite}
+.pizza-card,.combo,.combo-feature,.story-img,.story-copy{
+ will-change:transform;
+}
+.story-copy{animation:storyLift 7s ease-in-out infinite}
+.story-img:nth-child(1){animation:photoFloat 8s ease-in-out infinite}
+.story-img:nth-child(3){animation:photoFloat 8s ease-in-out -4s infinite}
+.combo-feature{animation:featureFloat 7s ease-in-out infinite}
+.combo:nth-child(2){animation:comboFloat 6s ease-in-out infinite}
+.combo:nth-child(3){animation:comboFloat 6s ease-in-out -3s infinite}
+.pizza-card:nth-child(3n + 1){animation:cardFloat 6.2s ease-in-out infinite}
+.pizza-card:nth-child(3n + 2){animation:cardFloat 6.2s ease-in-out -2s infinite}
+.pizza-card:nth-child(3n){animation:cardFloat 6.2s ease-in-out -4s infinite}
+.story-img,.combo,.combo-feature,.pizza-card{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .45s}
+.story-img:hover,.combo:hover,.combo-feature:hover,.pizza-card:hover{
+ transform:translateY(-12px) scale(1.025);
+ box-shadow:0 25px 55px #ff171733,0 0 0 1px #ff171766;
+}
+.story-img img,.combo-feature>img{transition:transform 1s cubic-bezier(.2,.8,.2,1),filter .6s}
+.story-img:hover img,.combo-feature:hover>img{transform:scale(1.09) rotate(1deg);filter:saturate(1.18)}
+.food img{transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .5s}
+.pizza-card:hover .food img{transform:scale(1.13) rotate(-2deg);filter:saturate(1.2)}
+.cta{position:relative;isolation:isolate;overflow:hidden}
+.cta::before,.cta::after{
+ content:"✳";position:absolute;z-index:-1;color:#ff1717;
+ font-size:clamp(80px,13vw,180px);opacity:.12;pointer-events:none;
+ animation:ctaOrbit 18s linear infinite;
+}
+.cta::before{left:7%;top:10%}
+.cta::after{right:8%;bottom:0;animation-direction:reverse}
+.cta>div{display:inline-block;animation:ctaSpark 3s ease-in-out infinite}
+.footer-grid>div{transition:transform .35s}
+.footer-grid>div:hover{transform:translateY(-6px)}
+.btn:hover,.cartbtn:hover,.float-cart:hover{transform:translateY(-4px) scale(1.035)}
+.addline:hover{letter-spacing:1.5px}
+.food button:hover{transform:rotate(90deg) scale(1.15);box-shadow:0 0 22px #ff171799}
+@keyframes tickerGlow{0%{background-position:0 0}100%{background-position:220% 0}}
+@keyframes storyLift{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes photoFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes featureFloat{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes comboFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes ctaOrbit{to{transform:rotate(360deg)}}
+@keyframes ctaSpark{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(35deg) scale(1.18)}}
+@media(max-width:700px){
+ .section.menu{padding-top:24px!important}
+ .pizza-card:nth-child(n),.combo:nth-child(n),.story-img:nth-child(n),.story-copy,.combo-feature{animation-duration:8s}
+ .cta::before{left:-6%;top:8%}
+ .cta::after{right:-7%;bottom:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .ticker,.story-copy,.story-img,.combo,.combo-feature,.pizza-card,.cta::before,.cta::after,.cta>div{animation:none!important}
+}
+
+
+/* CHECKOUT COMPLETO — carrinho, identificação, entrega e pagamento */
+.drawer{overflow:hidden;gap:0}
+.drawer-head{flex:none;padding-bottom:16px}
+.checkout-form{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 3px 18px;scrollbar-width:thin;scrollbar-color:#ff321f55 transparent}
+.checkout-section{padding:16px 0;border-bottom:1px solid #ffffff1c}
+.checkout-section-title{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+.checkout-section-title>span{width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:#ff1717;color:#fff;font:700 12px var(--cond);box-shadow:0 4px 0 #760000}
+.checkout-section-title>div{display:flex;flex-direction:column;gap:3px}
+.checkout-section-title b{font:700 12px var(--cond);letter-spacing:1px;color:#fff}
+.checkout-section-title small{font-size:9px;color:#b9a7a7}
+.checkout-form .items{max-height:225px;overflow:auto;flex:none;padding:0}
+.checkout-form .item{padding:12px 0;border-color:#ffffff1b}
+.field-label{display:block;font-size:9px;font-weight:900;letter-spacing:1px;color:#ff5a5a;margin:12px 0 7px}
+.checkout-input{display:block;width:100%;min-height:43px;padding:11px 12px;border:1px solid #ffffff30;border-radius:9px;background:#1b1717;color:#fff;font:12px var(--body);outline:none;transition:border-color .2s,box-shadow .2s}
+.checkout-input::placeholder{color:#9e8d8d}
+.checkout-input:focus{border-color:#ff3939;box-shadow:0 0 0 3px #ff171722}
+.address-input{min-height:76px;resize:vertical}
+.choice-grid,.payment-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choice,.payment-option{min-height:58px;padding:10px;border:1px solid #ffffff2a;border-radius:10px;background:#1a1616;color:#fff;text-align:left;transition:.2s}
+.choice{display:flex;flex-direction:column;gap:5px}
+.choice b{font-size:11px}
+.choice small{font-size:8px;color:#b9a7a7}
+.choice.active,.payment-option.active{border-color:#ff3939;background:#321414;box-shadow:inset 0 0 0 1px #ff3939}
+.payment-option{min-height:42px;text-align:center;font-size:10px;font-weight:800}
+.checkout-total{padding:17px 0 12px}
+.checkout-total>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.checkout-total>div:first-child{font-size:11px;color:#d6c7c7}
+.checkout-total>div:first-child b{font:700 17px var(--cond);color:#fff}
+.checkout-total>small{display:block;margin:8px 0 13px;color:#c2b2b2;font-size:9px;line-height:1.5}
+.checkout-total .grand-total{padding-top:12px;border-top:1px solid #ffffff2a;font-size:12px;font-weight:900;color:#fff}
+.checkout-total .grand-total b{font:700 26px var(--cond);color:#ff3939}
+.checkout-form .checkout{min-height:49px;position:sticky;bottom:0;box-shadow:0 -10px 18px #111;padding:15px;width:100%;border-radius:9px;justify-content:center}
+.checkout-error{margin:8px 0;padding:10px 12px;border:1px solid #ff5656;border-radius:8px;background:#441313;color:#ffdada;font-size:10px}
+.secure-note{display:flex;align-items:flex-start;gap:7px;color:#b9a7a7;font-size:9px;line-height:1.5;margin:12px 2px}
+.secure-note svg{flex:none;color:#ff4545}
+.drawer-foot{flex:none;border-top:1px solid #ffffff1c;margin-top:5px}
+@media(max-width:700px){
+ .drawer{padding:16px 17px 12px}
+ .checkout-section{padding:13px 0}
+ .checkout-form .items{max-height:190px}
+ .checkout-form .checkout{bottom:-1px}
+}
