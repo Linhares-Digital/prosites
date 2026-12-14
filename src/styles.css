@@ -1490,3 +1490,28 @@ body:before{
 /* Forno de Lenha no destaque principal: somente o botão laranja. */
 .neo-window-forno .neo-window-demo-button{position:absolute;z-index:3;left:50%;top:57%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:7px;padding:10px 14px;background:#f4a261;color:#17100b;border:1px solid #ffc18b;border-radius:3px;font:700 7px var(--neo-mono);letter-spacing:.12em;white-space:nowrap;box-shadow:0 8px 26px #0008;}
 .neo-window-forno:hover .neo-window-demo-button{transform:translate(-50%,-50%);}
+
+
+/* CTA das janelas do banner: mesma posição e só aparece ao destacar a janela. */
+.neo-window .neo-window-demo-button{
+  position:absolute;z-index:4;left:50%;top:57%;
+  display:inline-flex;align-items:center;gap:7px;
+  padding:10px 14px;background:#f4a261;color:#17100b;
+  border:1px solid #ffc18b;border-radius:3px;
+  font:700 7px var(--neo-mono);letter-spacing:.12em;
+  white-space:nowrap;box-shadow:0 8px 26px #0008;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transform:translate(-50%,-50%) scale(.94);
+  transition:opacity .22s ease,transform .22s ease,visibility .22s ease;
+}
+.neo-window:hover .neo-window-demo-button,
+.neo-window.neo-window-focused .neo-window-demo-button{
+  opacity:1;visibility:visible;
+  transform:translate(-50%,-50%) scale(1);
+}
+@media(hover:none),(pointer:coarse){
+  .neo-window:hover .neo-window-demo-button{opacity:0;visibility:hidden}
+  .neo-window.neo-window-focused .neo-window-demo-button{
+    opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1);
+  }
+}
