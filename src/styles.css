@@ -427,3 +427,13 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .neo-hero-scene{touch-action:pan-y}
 .neo-cursor{display:none}
 @media(hover:hover) and (pointer:fine){.neo-site,.neo-site a,.neo-site button{cursor:none}.neo-cursor{display:block;position:fixed;z-index:120;left:0;top:0;width:13px;height:13px;border:1px solid #a9d2ff;border-radius:50%;background:#438cff22;box-shadow:0 0 18px #438cff55;pointer-events:none;transform:translate(-50%,-50%);mix-blend-mode:screen;transition:width .2s,height .2s,background .2s}.neo-site:has(a:hover) .neo-cursor,.neo-site:has(button:hover) .neo-cursor{width:27px;height:27px;background:#438cff38}}
+
+/* Interactive depth stacking: whichever floating site is targeted comes forward */
+.neo-hero-scene{isolation:isolate}
+.neo-window{z-index:var(--window-z,2);will-change:transform,filter;transform-origin:center center}
+.neo-window-0{--window-z:6}.neo-window-1{--window-z:2}.neo-window-2{--window-z:3}.neo-window-3{--window-z:4}.neo-window-4{--window-z:2}
+.neo-window.neo-window-focused{z-index:40!important;transform:translate3d(0,-14px,230px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1.12)!important;border-color:#9bc8ff!important;box-shadow:0 55px 130px #000f,0 0 0 1px #72aaff55,0 0 75px #3985ff77!important;filter:brightness(1.12) saturate(1.08)}
+.neo-window.neo-window-focused:after{background:linear-gradient(180deg,#07101b45,transparent 38%,#07101bdc 100%)}
+.neo-window.neo-window-focused .neo-window-copy em{background:#3479ed;border-color:#80b7ff;color:white}
+.neo-hero-scene:has(.neo-window-focused) .neo-window:not(.neo-window-focused){filter:brightness(.68) saturate(.78)}
+@media(max-width:760px){.neo-window.neo-window-focused{transform:translate3d(0,-7px,140px) rotate(0) scale(1.08)!important}.neo-hero-scene:has(.neo-window-focused) .neo-window:not(.neo-window-focused){filter:brightness(.78)}}
