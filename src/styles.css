@@ -599,3 +599,14 @@ body:before{
 .neo-demo-header>span{color:#ffd0ad;font:8px var(--neo-mono);letter-spacing:.1em;text-align:right}
 .neo-demo-frame{display:block;width:100%;flex:1;min-height:0;border:0;background:#f8eedb}
 @media(max-width:760px){.neo-modal-demo{width:100%;height:96svh;max-height:96svh}.neo-demo-header{min-height:60px;padding:10px 52px 10px 14px}.neo-demo-header h3{font-size:13px}.neo-demo-header>span{max-width:130px;font-size:6px;line-height:1.5}}
+
+
+/* Forno de Lenha: prévia real renderizada nas vitrines do banner e catálogo */
+.neo-window-0{z-index:20;left:17%;top:17%;width:75%;height:66%;transform:translate3d(var(--px,0),var(--py,0),180px) rotateY(calc(-5deg + var(--ry,0deg))) rotateX(calc(2deg + var(--rx,0deg)))}
+.neo-live-preview{position:absolute;display:block;border:0;pointer-events:none;background:#f8eedb;transform-origin:top left}
+.neo-live-preview-hero{inset:0;width:200%;height:200%;transform:scale(.5)}
+.neo-project-0 .neo-project-visual{isolation:isolate}
+.neo-live-preview-card{inset:0;width:300%;height:300%;transform:scale(.333333);z-index:0}
+.neo-project-0 .neo-project-visual:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#05080e22 0%,#05080e00 30%,#05080edb 100%);pointer-events:none}
+.neo-project-0 .neo-project-top,.neo-project-0 .neo-project-title,.neo-project-0 .neo-project-open{z-index:2}
+@media(max-width:760px){.neo-window-0{left:12%;top:20%;width:84%;height:62%;transform:translate3d(0,0,180px) rotate(0)}}
