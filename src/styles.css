@@ -1571,13 +1571,14 @@ body:before{
 }
 
 
-/* Vitrine limpa: somente fotografia e ação de demonstração. */
+/* Vitrine limpa: o botão aparece somente durante hover ou toque/foco. */
 .neo-window .neo-window-demo-button,
 .neo-project-open{
-  opacity:1 !important;
-  visibility:visible !important;
-  pointer-events:none;
-  transform:none !important;
+  opacity:0 !important;
+  visibility:hidden !important;
+  pointer-events:none !important;
+  transform:translateY(8px) !important;
+  transition:opacity .22s ease,transform .22s ease,visibility .22s ease;
 }
 .neo-window .neo-window-demo-button{
   left:18px !important;
@@ -1600,4 +1601,34 @@ body:before{
   box-shadow:0 8px 26px #0008;
 }
 .neo-project-visual{position:relative}
-.neo-project-visual:hover .neo-project-open{transform:none !important}
+@media(hover:hover) and (pointer:fine){
+  .neo-window:hover .neo-window-demo-button,
+  .neo-project-visual:hover .neo-project-open{
+    opacity:1 !important;
+    visibility:visible !important;
+    pointer-events:auto !important;
+    transform:translateY(0) !important;
+  }
+}
+.neo-window.neo-window-focused .neo-window-demo-button,
+.neo-project-card-focused .neo-project-open,
+.neo-project-visual:focus-visible .neo-project-open{
+  opacity:1 !important;
+  visibility:visible !important;
+  pointer-events:auto !important;
+  transform:translateY(0) !important;
+}
+@media(hover:none),(pointer:coarse){
+  .neo-window:hover .neo-window-demo-button,
+  .neo-project-visual:hover .neo-project-open{
+    opacity:0 !important;
+    visibility:hidden !important;
+  }
+  .neo-window.neo-window-focused .neo-window-demo-button,
+  .neo-project-card-focused .neo-project-open{
+    opacity:1 !important;
+    visibility:visible !important;
+    pointer-events:auto !important;
+    transform:translateY(0) !important;
+  }
+}
