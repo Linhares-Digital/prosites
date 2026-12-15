@@ -1,12 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
+import fornoPhoto from "../../20261215_113340.jpg";
+import nexaPhoto from "../../20261215_113351.jpg";
 import { useEffect, useState } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X, Sparkles, Layers3, MousePointer2, Gauge, Smartphone, Monitor, Tablet, Code2, Zap, Check, MessageCircle, Play, Globe2, MoveUpRight, ShieldCheck, Palette, Rocket, ChevronRight } from "lucide-react";
 
 export const Route = createFileRoute("/")({ component: Home });
 const whatsapp = "https://wa.me/5562994897943?text=";
 const projects = [
-  { name:"Forno de Lenha", type:"PIZZARIA ARTESANAL", tag:"GASTRONOMIA", photo:"/20261215_113340.jpg", headline:"A VIDA É MUITO CURTA PRA COMER PIZZA RUIM.", copy:"Massa artesanal, ingredientes de verdade e uma experiência digital cheia de sabor.", accent:"#f4a261" },
-  { name:"Nexa Commerce", type:"LOJA VIRTUAL", tag:"E-COMMERCE", photo:"/20261215_113351.jpg", headline:"YOUR NEXT FAVORITE.", copy:"Uma vitrine digital feita para destacar produtos e facilitar cada compra.", accent:"#d7f04b" },
+  { name:"Forno de Lenha", type:"PIZZARIA ARTESANAL", tag:"GASTRONOMIA", photo:fornoPhoto, headline:"A VIDA É MUITO CURTA PRA COMER PIZZA RUIM.", copy:"Massa artesanal, ingredientes de verdade e uma experiência digital cheia de sabor.", accent:"#f4a261" },
+  { name:"Nexa Commerce", type:"LOJA VIRTUAL", tag:"E-COMMERCE", photo:nexaPhoto, headline:"YOUR NEXT FAVORITE.", copy:"Uma vitrine digital feita para destacar produtos e facilitar cada compra.", accent:"#d7f04b" },
   { name:"Black Crown", type:"BARBEARIA", tag:"ESTILO & CUIDADO", photo:"https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=85", headline:"SEU ESTILO. SUA MARCA.", copy:"Presença marcante, serviços bem apresentados e agendamento sem complicação.", accent:"#d3b58d" },
   { name:"Horizonte", type:"IMOBILIÁRIA", tag:"IMÓVEIS", photo:"https://images.unsplash.com/photo-1600592744388-703bb4ea0c57?auto=format&fit=crop&w=1200&q=85", headline:"ENCONTRE SEU LUGAR.", copy:"Imóveis em destaque em uma experiência elegante e fácil de explorar.", accent:"#b6d7e8" },
   { name:"Aura Clinic", type:"CLÍNICA ESTÉTICA", tag:"BELEZA & BEM-ESTAR", photo:"https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=85", headline:"SUA MELHOR VERSÃO.", copy:"Um espaço digital acolhedor que transmite confiança em cada detalhe.", accent:"#d9b7cb" },
