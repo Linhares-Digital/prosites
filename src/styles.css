@@ -1569,3 +1569,35 @@ body:before{
     opacity:1;visibility:visible;transform:translateY(0) !important;
   }
 }
+
+
+/* Vitrine limpa: somente fotografia e ação de demonstração. */
+.neo-window .neo-window-demo-button,
+.neo-project-open{
+  opacity:1 !important;
+  visibility:visible !important;
+  pointer-events:none;
+  transform:none !important;
+}
+.neo-window .neo-window-demo-button{
+  left:18px !important;
+  right:auto !important;
+  top:auto !important;
+  bottom:18px !important;
+}
+.neo-project-open{
+  left:18px !important;
+  right:auto !important;
+  top:auto !important;
+  bottom:18px !important;
+  padding:10px 14px;
+  border:1px solid #ffc18b;
+  border-radius:3px;
+  background:#f4a261;
+  color:#17100b;
+  font:700 7px var(--neo-mono);
+  letter-spacing:.12em;
+  box-shadow:0 8px 26px #0008;
+}
+.neo-project-visual{position:relative}
+.neo-project-visual:hover .neo-project-open{transform:none !important}
