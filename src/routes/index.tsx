@@ -23,8 +23,11 @@ const projects = [
 
 const catalogProjects = [...projects].sort((a,b) => {
   const sentFirst = ["Forno de Lenha","Urban Garage","Bella Donna Studio","PrimeFit Academia","Doce Encanto"];
-  return sentFirst.indexOf(a.name) - (sentFirst.indexOf(b.name) === -1 ? 999 : sentFirst.indexOf(b.name)) ||
-    (sentFirst.includes(a.name) ? 0 : 1);
+  const rank = (project: typeof projects[number]) => {
+    const index = sentFirst.indexOf(project.name);
+    return index === -1 ? 999 : index;
+  };
+  return rank(a) - rank(b);
 });
 const services = [
   ["01","Sites institucionais","Uma presença profissional para apresentar sua empresa, seus diferenciais e seus serviços.",Globe2],
