@@ -1765,3 +1765,55 @@ body:before{
     box-shadow: 0 38px 90px #000f, 0 0 0 1px #ff9a5caa, 0 0 55px #ff6b2566 !important;
   }
 }
+
+
+/* Modal de demonstração simplificado: a prévia do site é o foco. */
+.neo-modal-simple .neo-modal-visual {
+  min-height: clamp(260px, 48vw, 560px) !important;
+  height: clamp(260px, 48vw, 560px) !important;
+  padding: 0 !important;
+  background-position: center !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  background-color: #08090d !important;
+}
+.neo-modal-simple .neo-modal-info-simple {
+  padding: 17px 22px !important;
+  align-items: center !important;
+}
+.neo-modal-info-simple h3 {
+  margin: 0 0 5px !important;
+  color: #f4f5f7 !important;
+  font-size: 16px !important;
+}
+.neo-modal-info-simple small {
+  color: #9aa1ad !important;
+  font: 8px var(--neo-mono) !important;
+  letter-spacing: .12em !important;
+}
+.neo-modal-info-simple > a {
+  white-space: nowrap;
+  padding: 13px 17px !important;
+  font-size: 9px !important;
+}
+@media(max-width:640px) {
+  .neo-modal-simple {
+    width: calc(100vw - 28px) !important;
+    max-width: none !important;
+  }
+  .neo-modal-simple .neo-modal-visual {
+    height: min(58vh, 390px) !important;
+    min-height: 210px !important;
+    background-size: contain !important;
+  }
+  .neo-modal-simple .neo-modal-info-simple {
+    padding: 13px 14px !important;
+    gap: 10px !important;
+  }
+  .neo-modal-info-simple h3 { font-size: 13px !important; }
+  .neo-modal-info-simple > a {
+    padding: 11px 12px !important;
+    font-size: 7px !important;
+    gap: 6px !important;
+  }
+}
