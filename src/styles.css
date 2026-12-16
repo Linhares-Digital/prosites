@@ -2202,3 +2202,20 @@ body:before{
   .neo-hero-scene > .neo-window-2,
   .neo-hero-scene > .neo-window-4 { width: 47% !important; }
 }
+
+
+/* Override explícito da regra mobile antiga que escondia as quatro vitrines. */
+@media (max-width: 760px) {
+  .neo-hero-scene > .neo-window:not(.neo-window-0) {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+}
+@media (max-width: 420px) {
+  .neo-hero-scene > .neo-window:not(.neo-window-0) {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+}
