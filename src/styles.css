@@ -1870,3 +1870,81 @@ body:before{
     font-size: 7px !important;
   }
 }
+
+
+/* Refinamento visual sutil do modal: acabamento premium sem mudar sua estrutura. */
+.neo-modal-simple {
+  border: 1px solid #d58a554d !important;
+  border-radius: 10px !important;
+  background: linear-gradient(145deg,#10151e 0%,#080c13 100%) !important;
+  box-shadow: 0 34px 100px #000d, 0 0 0 1px #ffffff08, 0 0 42px #ff812e12 !important;
+  scrollbar-width: thin;
+  scrollbar-color: #8a583b #0a111c;
+}
+.neo-modal-simple .neo-modal-visual {
+  position: relative;
+  isolation: isolate;
+  background-color: #080c13;
+}
+.neo-modal-simple .neo-modal-visual::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: auto 0 0;
+  height: 72px;
+  pointer-events: none;
+  background: linear-gradient(0deg,#080c13a8,transparent);
+}
+.neo-modal-simple .neo-modal-close {
+  border: 1px solid #ffffff40 !important;
+  background: #080c13c9 !important;
+  backdrop-filter: blur(10px);
+  transition: background .2s ease, transform .2s ease, border-color .2s ease;
+}
+.neo-modal-simple .neo-modal-close:hover {
+  background: #ff812e !important;
+  border-color: #ff812e !important;
+  color: #111 !important;
+  transform: rotate(90deg);
+}
+.neo-modal-info-simple {
+  padding: 19px 24px !important;
+  border-top: 1px solid #ffffff12;
+  background: linear-gradient(100deg,#111720,#0a0e15) !important;
+}
+.neo-modal-info-simple h3 {
+  color: #f5f6f8 !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  letter-spacing: -.02em;
+}
+.neo-modal-info-simple small {
+  display: inline-block;
+  color: #e9a16d !important;
+  font-size: 7px !important;
+  letter-spacing: .16em !important;
+  text-transform: uppercase;
+}
+.neo-modal-info-simple > a {
+  border: 1px solid #ffb16d55;
+  border-radius: 3px;
+  background: linear-gradient(115deg,#ff9d50,#ff762b) !important;
+  color: #17100b !important;
+  font-weight: 800 !important;
+  box-shadow: 0 5px 18px #ff812e24;
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+.neo-modal-info-simple > a:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 9px 24px #ff812e3d;
+}
+@media(max-width:640px) {
+  .neo-modal-info-simple { padding: 14px 15px !important; }
+  .neo-modal-info-simple h3 { font-size: 12px !important; }
+  .neo-modal-info-simple small { font-size: 6px !important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .neo-modal-simple .neo-modal-close,
+  .neo-modal-info-simple > a { transition: none !important; }
+}
