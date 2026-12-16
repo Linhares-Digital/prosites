@@ -1963,3 +1963,169 @@ body:before{
   .neo-modal-simple .neo-modal-visual h2 { font-size: 25px !important; }
   .neo-modal-simple .neo-modal-info h3 { font-size: 11px !important; }
 }
+
+
+/* MOBILE EXPERIENCE — mantém a composição original e todas as cinco vitrines flutuantes. */
+@media (max-width: 760px) {
+  .neo-site { overflow: clip; }
+  .neo-header { height: 66px !important; padding-inline: 16px !important; }
+  .neo-brand img { width: 34px !important; height: 34px !important; }
+  .neo-brand > span { font-size: 13px !important; }
+  .neo-nav { top: 65px !important; }
+  .neo-hero {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    min-height: 0 !important;
+    padding: 66px 17px 76px !important;
+    gap: 0 !important;
+  }
+  .neo-hero-copy { width: 100%; max-width: none !important; }
+  .neo-eyebrow { font-size: 8px !important; letter-spacing: .12em !important; }
+  .neo-hero h1 {
+    max-width: 650px;
+    font-size: clamp(35px, 10.2vw, 54px) !important;
+    line-height: .99 !important;
+    letter-spacing: -.065em !important;
+    margin: 20px 0 15px !important;
+  }
+  .neo-hero-copy > p { font-size: 12px !important; line-height: 1.7 !important; max-width: 440px !important; }
+  .neo-hero-actions { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px !important; }
+  .neo-hero-actions .neo-button { min-width: 0; padding: 0 9px !important; gap: 7px !important; font-size: 7px !important; white-space: nowrap; }
+  .neo-hero-foot { margin-top: 23px !important; flex-wrap: wrap; }
+  .neo-hero-scene {
+    display: block !important;
+    position: relative !important;
+    width: calc(100% + 16px) !important;
+    height: clamp(370px, 108vw, 455px) !important;
+    min-height: 0 !important;
+    margin: 20px -8px 0 !important;
+    overflow: visible !important;
+    perspective: 950px !important;
+    transform: none !important;
+    isolation: isolate;
+  }
+  /* Reexibe todas as janelas: nenhuma vitrine é removida no celular. */
+  .neo-hero-scene > .neo-window {
+    display: block !important;
+    position: absolute !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    border-radius: 8px !important;
+    transform-style: preserve-3d !important;
+    backface-visibility: hidden;
+    animation: neo-mobile-cloud 9s ease-in-out infinite !important;
+    will-change: translate;
+  }
+  .neo-hero-scene > .neo-window-0 {
+    left: 17% !important; top: 25% !important;
+    width: 68% !important; height: 49% !important;
+    z-index: 12 !important;
+    transform: rotate(-2deg) !important;
+    animation-delay: -2s !important;
+  }
+  .neo-hero-scene > .neo-window-1 {
+    left: 0 !important; top: 8% !important;
+    width: 53% !important; height: 34% !important;
+    z-index: 6 !important;
+    transform: rotate(-7deg) !important;
+    animation-delay: -5s !important;
+  }
+  .neo-hero-scene > .neo-window-2 {
+    right: 0 !important; top: 6% !important;
+    width: 49% !important; height: 34% !important;
+    z-index: 7 !important;
+    transform: rotate(6deg) !important;
+    animation-delay: -1s !important;
+  }
+  .neo-hero-scene > .neo-window-3 {
+    left: 0 !important; bottom: 7% !important;
+    width: 52% !important; height: 34% !important;
+    z-index: 8 !important;
+    transform: rotate(5deg) !important;
+    animation-delay: -6s !important;
+  }
+  .neo-hero-scene > .neo-window-4 {
+    right: 0 !important; bottom: 5% !important;
+    width: 50% !important; height: 35% !important;
+    z-index: 5 !important;
+    transform: rotate(-6deg) !important;
+    animation-delay: -3s !important;
+  }
+  .neo-hero-scene > .neo-window .neo-window-image {
+    position: absolute !important; inset: 0 !important;
+    background-size: cover !important; background-position: center !important;
+  }
+  .neo-hero-scene > .neo-window-0 .neo-window-image { background-position: center !important; }
+  .neo-hero-scene > .neo-window .neo-window-top {
+    display: flex !important; padding: 6px 7px !important;
+    min-height: 20px; font-size: 5px !important;
+  }
+  .neo-hero-scene > .neo-window .neo-window-top > span:nth-child(2),
+  .neo-hero-scene > .neo-window .neo-window-top > i { display: none !important; }
+  .neo-hero-scene > .neo-window .neo-window-copy { display: none !important; }
+  .neo-hero-scene > .neo-window .neo-window-index { display: none !important; }
+  .neo-hero-scene > .neo-window .neo-window-demo-button {
+    left: 7px !important; bottom: 7px !important;
+    padding: 7px 8px !important; font-size: 5px !important;
+    letter-spacing: .06em !important; gap: 3px !important;
+  }
+  .neo-hero-scene > .neo-window.neo-window-focused {
+    z-index: 50 !important;
+    transform: translate3d(0,-5px,80px) scale(1.07) rotate(0deg) !important;
+    filter: brightness(1.13) saturate(1.08) !important;
+    border-color: #ffb15c !important;
+    box-shadow: 0 25px 65px #000e, 0 0 0 1px #ff9a5caa, 0 0 34px #ff6b2555 !important;
+  }
+  .neo-hero-scene:has(.neo-window-focused) > .neo-window:not(.neo-window-focused) {
+    filter: brightness(.72) saturate(.8) !important;
+  }
+  .neo-hero-scene > .neo-window.neo-window-focused .neo-window-demo-button {
+    opacity: 1 !important; visibility: visible !important;
+    pointer-events: none !important;
+  }
+  .neo-hero-scene > .neo-scene-chip { display: flex !important; font-size: 5px !important; padding: 6px 7px !important; }
+  .neo-hero-scene > .chip-one { left: 29% !important; top: 0 !important; }
+  .neo-hero-scene > .chip-two { right: 1% !important; bottom: 0 !important; }
+  .neo-hero-scene > .neo-scene-label { display: none !important; }
+  .neo-scroll-cue { left: 17px !important; bottom: 22px !important; font-size: 6px !important; }
+  .neo-hero-number { right: 17px !important; bottom: 22px !important; }
+  .neo-section { padding: 78px 18px !important; }
+  .neo-section-heading { gap: 18px !important; margin-bottom: 30px !important; }
+  .neo-section-heading h2 { font-size: clamp(32px, 9vw, 46px) !important; }
+  .neo-project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
+  .neo-project-visual { min-height: 150px; aspect-ratio: 4 / 3 !important; }
+  .neo-project-open { left: 7px !important; bottom: 7px !important; padding: 7px 8px !important; font-size: 5px !important; }
+  .neo-services-inner, .neo-process-inner { padding-inline: 0 !important; }
+  .neo-service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  .neo-service { padding: 17px !important; min-height: 205px !important; }
+  .neo-why-layout { grid-template-columns: 1fr !important; gap: 28px !important; }
+  .neo-why-art { min-height: 280px !important; }
+  .neo-reason-grid { grid-template-columns: 1fr 1fr !important; gap: 12px !important; }
+  .neo-timeline { grid-template-columns: 1fr 1fr !important; }
+  .neo-device-stage { min-height: 330px !important; }
+  .neo-footer { padding-inline: 18px !important; }
+}
+@keyframes neo-mobile-cloud {
+  0%,100% { translate: 0 0; }
+  25% { translate: 3px -7px; }
+  50% { translate: 0 -13px; }
+  75% { translate: -3px -6px; }
+}
+@media (max-width: 420px) {
+  .neo-hero { padding-inline: 15px !important; }
+  .neo-hero-scene { height: 365px !important; }
+  .neo-hero-scene > .neo-window-0 { left: 16% !important; width: 70% !important; height: 47% !important; }
+  .neo-hero-scene > .neo-window-1 { width: 54% !important; height: 33% !important; }
+  .neo-hero-scene > .neo-window-2 { width: 50% !important; height: 33% !important; }
+  .neo-hero-scene > .neo-window-3 { width: 53% !important; height: 33% !important; }
+  .neo-hero-scene > .neo-window-4 { width: 51% !important; height: 34% !important; }
+  .neo-project-grid { gap: 9px !important; }
+  .neo-project-visual { min-height: 125px; }
+  .neo-service-grid, .neo-reason-grid { grid-template-columns: 1fr !important; }
+  .neo-section-heading { display: block !important; }
+  .neo-section-heading > p { margin-top: 16px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .neo-hero-scene > .neo-window { animation: none !important; translate: none !important; }
+}
