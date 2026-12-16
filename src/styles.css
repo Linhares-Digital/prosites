@@ -2219,3 +2219,69 @@ body:before{
     opacity: 1 !important;
   }
 }
+
+
+/* PERFORMANCE: manter o visual, mas reduzir trabalho contínuo do navegador. */
+.neo-project-visual > img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.neo-project-card:not(.neo-project-0) .neo-project-visual::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #05080e15 0%, #05080e05 30%, #05080edb 100%);
+}
+.neo-project-open { z-index: 3; }
+@media (max-width: 760px) {
+  /* Evita filtros, ruído SVG e blur caros em aparelhos móveis. */
+  .neo-noise { display: none !important; }
+  .neo-hero-glow { filter: none !important; opacity: .65; }
+  .neo-hero-grid { opacity: .12; }
+  .neo-scene-chip { backdrop-filter: none !important; box-shadow: 0 5px 14px #0006 !important; }
+  .neo-scene-orbit { animation: none !important; }
+  .neo-scene-particle { box-shadow: 0 0 8px 2px #438aff55 !important; }
+  .neo-hero-scene > .neo-window {
+    animation: neo-mobile-cloud 18s ease-in-out infinite !important;
+    will-change: translate;
+    backface-visibility: hidden;
+    box-shadow: 0 12px 28px #000a !important;
+  }
+  .neo-hero-scene > .neo-window-0 { animation-delay: -4s !important; }
+  .neo-hero-scene > .neo-window-1 { animation-delay: -9s !important; }
+  .neo-hero-scene > .neo-window-2 { animation-delay: -2s !important; }
+  .neo-hero-scene > .neo-window-3 { animation-delay: -13s !important; }
+  .neo-hero-scene > .neo-window-4 { animation-delay: -6s !important; }
+  .neo-hero-scene:has(.neo-window-focused) > .neo-window:not(.neo-window-focused) {
+    filter: none !important;
+    opacity: .88;
+  }
+  .neo-marquee > div { animation-duration: 60s !important; }
+  .neo-project-card,
+  .neo-project-card-focused,
+  .neo-project-card:hover,
+  .neo-project-visual,
+  .neo-project-card-focused .neo-project-visual {
+    transition-duration: .18s !important;
+    box-shadow: none !important;
+  }
+}
+@keyframes neo-mobile-cloud {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .neo-hero-scene > .neo-window,
+  .neo-marquee > div,
+  .neo-scene-particle,
+  .neo-scene-chip,
+  .neo-scene-orbit { animation: none !important; }
+}
