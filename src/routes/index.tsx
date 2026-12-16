@@ -32,16 +32,16 @@ const projects = [
 ];
 
 const demoUrls: Record<string,string> = {
-  "Forno de Lenha":"https://forno-de-lenha-esmmem68o-yl-sites.vercel.app",
-  "Urban Garage":"https://urban-garage-1mfj23y2n-yl-sites.vercel.app",
+  "Forno de Lenha":"https://forno-de-lenha-git-main-yl-sites.vercel.app",
+  "Urban Garage":"https://urban-garage-git-main-yl-sites.vercel.app",
   "Açaí Tropical":"https://acai-tropical.yurilinharespz.workers.dev",
-  "Royal Burger":"https://royalburguer-q1hnldn9w-yl-sites.vercel.app",
-  "TechZone Store":"https://techzone-store-blim9zvml-yl-sites.vercel.app",
-  "Black Ink Tattoo":"https://black-ink-tattoo-9e9c36br1-yl-sites.vercel.app",
-  "Prime Imóveis":"https://prime-imoveis-8vh1iov8t-yl-sites.vercel.app",
+  "Royal Burger":"https://royalburguer-git-main-yl-sites.vercel.app",
+  "TechZone Store":"https://techzone-store-git-main-yl-sites.vercel.app",
+  "Black Ink Tattoo":"https://black-ink-tattoo-git-main-yl-sites.vercel.app",
+  "Prime Imóveis":"https://prime-imoveis-git-main-yl-sites.vercel.app",
   "Bella Donna Studio":"https://bella-donna-studio.yurilinharespz.workers.dev",
-  "PrimeFit Academia":"https://primefit-academia-5vqvoc6pu-yl-sites.vercel.app",
-  "Doce Encanto":"https://simple-website-builder-j8izbrv0f-yl-sites.vercel.app",
+  "PrimeFit Academia":"https://primefit-academia-git-main-yl-sites.vercel.app",
+  "Doce Encanto":"https://simple-website-builder-git-main-yl-sites.vercel.app",
 };
 const catalogProjects = projects.filter(project => !["Nexa Commerce","Black Crown","Horizonte","Aura Clinic","Atlas Travel"].includes(project.name)).sort((a,b) => {
   const sentFirst = ["Forno de Lenha","Urban Garage","Açaí Tropical","Royal Burger","TechZone Store","Black Ink Tattoo","Prime Imóveis","Bella Donna Studio","PrimeFit Academia","Doce Encanto"];
