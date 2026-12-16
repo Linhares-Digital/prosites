@@ -2129,3 +2129,76 @@ body:before{
 @media (prefers-reduced-motion: reduce) {
   .neo-hero-scene > .neo-window { animation: none !important; translate: none !important; }
 }
+
+
+/* CORREÇÃO MOBILE: as cinco vitrines precisam ficar visíveis simultaneamente.
+   Distribuição em leque, com quatro janelas laterais aparecendo atrás da principal. */
+@media (max-width: 760px) {
+  .neo-hero-scene {
+    height: clamp(430px, 116vw, 500px) !important;
+    overflow: visible !important;
+    isolation: isolate !important;
+  }
+  .neo-hero-scene > .neo-window {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: absolute !important;
+    background: #080d16 !important;
+    border: 1px solid #ffad6b99 !important;
+    box-shadow: 0 18px 42px #000d, 0 0 18px #ff812e18 !important;
+    transform-style: preserve-3d !important;
+    animation: neo-mobile-cloud 9s ease-in-out infinite !important;
+  }
+  .neo-hero-scene > .neo-window-1 {
+    left: 0 !important; right: auto !important;
+    top: 8% !important; bottom: auto !important;
+    width: 49% !important; height: 31% !important;
+    z-index: 5 !important;
+    transform: rotate(-7deg) !important;
+  }
+  .neo-hero-scene > .neo-window-2 {
+    left: auto !important; right: 0 !important;
+    top: 7% !important; bottom: auto !important;
+    width: 47% !important; height: 31% !important;
+    z-index: 6 !important;
+    transform: rotate(6deg) !important;
+  }
+  .neo-hero-scene > .neo-window-3 {
+    left: 0 !important; right: auto !important;
+    top: auto !important; bottom: 7% !important;
+    width: 48% !important; height: 31% !important;
+    z-index: 7 !important;
+    transform: rotate(5deg) !important;
+  }
+  .neo-hero-scene > .neo-window-4 {
+    left: auto !important; right: 0 !important;
+    top: auto !important; bottom: 6% !important;
+    width: 47% !important; height: 31% !important;
+    z-index: 8 !important;
+    transform: rotate(-6deg) !important;
+  }
+  .neo-hero-scene > .neo-window-0 {
+    left: 16% !important; right: auto !important;
+    top: 29% !important; bottom: auto !important;
+    width: 68% !important; height: 42% !important;
+    z-index: 15 !important;
+    transform: rotate(-1deg) !important;
+  }
+  .neo-hero-scene > .neo-window:not(.neo-window-focused) {
+    filter: none !important;
+    pointer-events: auto !important;
+  }
+  .neo-hero-scene > .neo-window.neo-window-focused {
+    z-index: 60 !important;
+    transform: translate3d(0,-5px,80px) scale(1.06) rotate(0deg) !important;
+  }
+}
+@media (max-width: 420px) {
+  .neo-hero-scene { height: 430px !important; }
+  .neo-hero-scene > .neo-window-0 { left: 15% !important; width: 70% !important; }
+  .neo-hero-scene > .neo-window-1,
+  .neo-hero-scene > .neo-window-3 { width: 49% !important; }
+  .neo-hero-scene > .neo-window-2,
+  .neo-hero-scene > .neo-window-4 { width: 47% !important; }
+}
