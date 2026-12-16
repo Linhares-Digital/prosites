@@ -1948,3 +1948,18 @@ body:before{
   .neo-modal-simple .neo-modal-close,
   .neo-modal-info-simple > a { transition: none !important; }
 }
+
+
+/* Apenas reduz as letras grandes dos cards; não altera layout, cores ou imagens. */
+.neo-modal-simple .neo-modal-visual h2 { font-size: clamp(25px, 4vw, 42px) !important; }
+.neo-modal-simple .neo-modal-visual p { font-size: 11px !important; line-height: 1.55 !important; }
+.neo-modal-simple .neo-modal-info h3 { font-size: 12px !important; }
+.neo-modal-simple .neo-modal-info p { font-size: 9px !important; }
+.neo-modal-simple .neo-modal-info small,
+.neo-modal-simple .neo-modal-visual > small { font-size: 6px !important; }
+.neo-modal-simple .neo-modal-info > a,
+.neo-modal-simple .neo-modal-cta { font-size: 7px !important; }
+@media(max-width:640px) {
+  .neo-modal-simple .neo-modal-visual h2 { font-size: 25px !important; }
+  .neo-modal-simple .neo-modal-info h3 { font-size: 11px !important; }
+}
