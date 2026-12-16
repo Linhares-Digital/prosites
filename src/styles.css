@@ -2385,10 +2385,10 @@ body:before{
 .neo-orbital-card-info i{font-size:9px;font-style:normal;font-weight:900;letter-spacing:.13em;color:#66c8ff;margin-top:5px}
 .neo-orbital-card:hover .neo-orbital-image{transform:scale(1.055)}
 .neo-orbital-distance-0{z-index:5;opacity:1;filter:none;transform:translate(-50%,-50%) translateZ(100px) scale(1.04);border-color:#61c8ffb0;box-shadow:0 28px 85px #008bd54a,0 0 0 1px #5fc8ff35}
-.neo-orbital-distance-1{z-index:4;opacity:.84;filter:saturate(.8);transform:translate(24%,-50%) rotateY(-34deg) translateZ(-100px) scale(.84)}
-.neo-orbital-distance--1{z-index:4;opacity:.84;filter:saturate(.8);transform:translate(-124%,-50%) rotateY(34deg) translateZ(-100px) scale(.84)}
-.neo-orbital-distance-2{z-index:2;opacity:.48;filter:saturate(.65);transform:translate(91%,-50%) rotateY(-43deg) translateZ(-240px) scale(.68)}
-.neo-orbital-distance--2{z-index:2;opacity:.48;filter:saturate(.65);transform:translate(-191%,-50%) rotateY(43deg) translateZ(-240px) scale(.68)}
+.neo-orbital-distance-1{z-index:4;opacity:.84;filter:saturate(.8);transform:translate(82%,-50%) rotateY(-34deg) translateZ(-100px) scale(.84)}
+.neo-orbital-distance--1{z-index:4;opacity:.84;filter:saturate(.8);transform:translate(-182%,-50%) rotateY(34deg) translateZ(-100px) scale(.84)}
+.neo-orbital-distance-2{z-index:2;opacity:.48;filter:saturate(.65);transform:translate(155%,-50%) rotateY(-43deg) translateZ(-240px) scale(.68)}
+.neo-orbital-distance--2{z-index:2;opacity:.48;filter:saturate(.65);transform:translate(-255%,-50%) rotateY(43deg) translateZ(-240px) scale(.68)}
 .neo-orbital-arrow{position:absolute;z-index:8;top:50%;width:46px;height:46px;border-radius:50%;border:1px solid #70caff65;background:#071421d9;color:#a8e2ff;display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .2s}
 .neo-orbital-arrow:hover{background:#147db2;transform:scale(1.08)}
 .neo-orbital-prev{left:2%;transform:translateY(-50%) rotate(90deg)}
@@ -2409,8 +2409,8 @@ body:before{
 .neo-orbital-halo{width:94%;height:190px}
 .neo-orbital-card{width:min(62vw,250px);height:250px;border-radius:15px}
 .neo-orbital-distance-0{transform:translate(-50%,-50%) translateZ(65px) scale(1)}
-.neo-orbital-distance-1{transform:translate(20%,-50%) rotateY(-32deg) translateZ(-70px) scale(.76)}
-.neo-orbital-distance--1{transform:translate(-120%,-50%) rotateY(32deg) translateZ(-70px) scale(.76)}
+.neo-orbital-distance-1{transform:translate(67%,-50%) rotateY(-32deg) translateZ(-70px) scale(.76)}
+.neo-orbital-distance--1{transform:translate(-167%,-50%) rotateY(32deg) translateZ(-70px) scale(.76)}
 .neo-orbital-distance-2,.neo-orbital-distance--2{opacity:0;pointer-events:none}
 .neo-orbital-card-info{padding:22px 16px 16px}
 .neo-orbital-card-info b{font-size:18px}
@@ -2423,3 +2423,18 @@ body:before{
 .neo-orbital-hint{font-size:8px;margin-top:7px}
 }
 @media(prefers-reduced-motion:reduce){.neo-orbital-card,.neo-orbital-image,.neo-orbital-arrow{transition:none!important}}
+
+/* Ajustes de interação e visibilidade do Coverflow */
+.neo-orbital-stage{overflow:visible}
+.neo-orbital-card{pointer-events:auto;will-change:transform}
+.neo-orbital-distance-0,.neo-orbital-distance-1,.neo-orbital-distance--1{cursor:pointer}
+@media(max-width:760px){
+.neo-orbital-showcase{overflow:hidden}
+.neo-orbital-stage{overflow:visible;width:100%;height:340px}
+.neo-orbital-track{overflow:visible}
+.neo-orbital-card{width:min(62vw,250px);height:252px}
+.neo-orbital-distance-0{z-index:6}
+.neo-orbital-distance-1{transform:translate(67%,-50%) rotateY(-32deg) translateZ(-70px) scale(.76)}
+.neo-orbital-distance--1{transform:translate(-167%,-50%) rotateY(32deg) translateZ(-70px) scale(.76)}
+.neo-orbital-arrow{z-index:12;pointer-events:auto}
+}
