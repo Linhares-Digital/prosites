@@ -2438,3 +2438,22 @@ body:before{
 .neo-orbital-distance--1{transform:translate(-167%,-50%) rotateY(32deg) translateZ(-70px) scale(.76)}
 .neo-orbital-arrow{z-index:12;pointer-events:auto}
 }
+
+/* Orbital real: rotação contínua, swipe e identidade PROSITES */
+.neo-orbital-showcase{--orbital-accent:#f28b36;background:radial-gradient(ellipse at 50% 48%,#18364b88 0%,#0d1928 46%,#080d15 82%)}
+.neo-orbital-heading h2 span{color:var(--orbital-accent)}
+.neo-orbital-heading small,.neo-orbital-card-info i,.neo-orbital-counter b{color:#ffad62}
+.neo-orbital-halo{border-color:#f28b3630;box-shadow:0 0 90px #f28b3620,inset 0 0 60px #f28b3612}
+.neo-orbital-card{border-color:#ffffff24}
+.neo-orbital-distance-0{border-color:#ffad62b8;box-shadow:0 28px 85px #f28b3633,0 0 0 1px #ffad6240}
+.neo-orbital-arrow{border-color:#f28b3670;color:#ffc18c}
+.neo-orbital-arrow:hover{background:#b85c20}
+.neo-orbital-stage{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.neo-orbital-card,.neo-orbital-arrow{-webkit-tap-highlight-color:transparent}
+.neo-orbital-hint span{background:#f28b36;box-shadow:0 0 12px #f28b36}
+@media(max-width:760px){
+.neo-orbital-stage{touch-action:pan-y pinch-zoom}
+.neo-orbital-card{touch-action:pan-y}
+.neo-orbital-hint:after{content:" • DESLIZE COM O DEDO"}
+}
+@media(prefers-reduced-motion:reduce){.neo-orbital-showcase .neo-orbital-card{transition:none}}
