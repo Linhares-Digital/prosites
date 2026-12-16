@@ -1687,3 +1687,56 @@ body:before{
 @media (prefers-reduced-motion: reduce) {
   .neo-hero-scene > .neo-window { animation: none !important; translate: none !important; }
 }
+
+
+/* FLUTUAÇÃO REAL DAS VITRINES CENTRAIS DO BANNER PRINCIPAL.
+   Usa margens para não disputar com o transform 3D usado no destaque/hover. */
+@keyframes neo-cloud-center {
+  0%,100% { margin-top: 0; margin-left: 0; }
+  25% { margin-top: -9px; margin-left: 5px; }
+  50% { margin-top: -16px; margin-left: 0; }
+  75% { margin-top: -7px; margin-left: -5px; }
+}
+@keyframes neo-cloud-left {
+  0%,100% { margin-top: 0; margin-left: 0; }
+  30% { margin-top: -8px; margin-left: -6px; }
+  60% { margin-top: -15px; margin-left: -2px; }
+  85% { margin-top: -6px; margin-left: 5px; }
+}
+@keyframes neo-cloud-right {
+  0%,100% { margin-top: 0; margin-left: 0; }
+  25% { margin-top: -7px; margin-left: 6px; }
+  55% { margin-top: -14px; margin-left: 3px; }
+  80% { margin-top: -6px; margin-left: -4px; }
+}
+.neo-hero-scene > .neo-window {
+  animation: neo-cloud-center 12s ease-in-out infinite !important;
+  will-change: margin-top, margin-left;
+}
+.neo-hero-scene > .neo-window-1,
+.neo-hero-scene > .neo-window-3 {
+  animation-name: neo-cloud-left !important;
+  animation-duration: 10.5s !important;
+}
+.neo-hero-scene > .neo-window-2,
+.neo-hero-scene > .neo-window-4 {
+  animation-name: neo-cloud-right !important;
+  animation-duration: 13s !important;
+}
+.neo-hero-scene > .neo-window-0 {
+  animation-name: neo-cloud-center !important;
+  animation-duration: 12s !important;
+}
+@media (hover:hover) and (pointer:fine) {
+  .neo-hero-scene > .neo-window:hover,
+  .neo-hero-scene > .neo-window.neo-window-focused {
+    animation-play-state: running !important;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .neo-hero-scene > .neo-window {
+    animation: none !important;
+    margin-top: 0 !important;
+    margin-left: 0 !important;
+  }
+}
