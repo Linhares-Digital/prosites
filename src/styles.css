@@ -2365,3 +2365,34 @@ body:before{
     translate: none !important;
   }
 }
+
+
+/* PERFORMANCE FINAL — troca de destaque sem disputa de ponteiro e sem parallax contínuo. */
+.neo-hero-scene {
+  transform: none !important;
+  transition: none !important;
+}
+.neo-hero-scene > .neo-window {
+  transition:
+    transform 320ms cubic-bezier(.2,.75,.25,1),
+    box-shadow 320ms ease,
+    border-color 320ms ease,
+    filter 320ms ease !important;
+  animation-play-state: running;
+}
+.neo-hero-scene > .neo-window.neo-window-focused {
+  animation-play-state: paused !important;
+}
+@media (hover: none), (pointer: coarse) {
+  .neo-hero-scene > .neo-window {
+    transition:
+      transform 260ms ease-out,
+      box-shadow 260ms ease-out,
+      filter 260ms ease-out !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .neo-hero-scene > .neo-window {
+    transition: none !important;
+  }
+}
