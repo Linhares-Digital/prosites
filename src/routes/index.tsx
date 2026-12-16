@@ -7,7 +7,7 @@ import catalogPhoto1 from "../../20261215_214111.jpg";
 import catalogPhoto2 from "../../20261215_214125.jpg";
 import catalogPhoto3 from "../../20261215_214139.jpg";
 import catalogPhoto4 from "../../20261215_214217.jpg";
-import catalogPhoto5 from "../../20261215_214232.jpg";
+import catalogPhoto5 from "../../20261216_141614.jpg";
 import { useEffect, useState } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X, Sparkles, Layers3, MousePointer2, Gauge, Smartphone, Monitor, Tablet, Code2, Zap, Check, MessageCircle, Play, Globe2, MoveUpRight, ShieldCheck, Palette, Rocket, ChevronRight } from "lucide-react";
 
