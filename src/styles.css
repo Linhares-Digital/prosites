@@ -1740,3 +1740,28 @@ body:before{
     margin-left: 0 !important;
   }
 }
+
+
+/* TOQUE/MOBILE: :hover fica preso após o toque em alguns navegadores.
+   Impede que uma janela antiga continue parecendo selecionada quando outra recebe foco. */
+@media (hover: none), (pointer: coarse) {
+  .neo-hero-scene > .neo-window:hover:not(.neo-window-focused) {
+    z-index: var(--window-z, 2) !important;
+    transform: none !important;
+    filter: none !important;
+    border-color: #a4c7ff38 !important;
+    box-shadow: 0 35px 90px #000c, 0 0 45px #2c74d51c !important;
+  }
+  .neo-hero-scene > .neo-window:hover:not(.neo-window-focused) .neo-window-demo-button {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  .neo-hero-scene > .neo-window.neo-window-focused {
+    z-index: 60 !important;
+    transform: translate3d(0,-7px,90px) scale(1.08) !important;
+    filter: brightness(1.12) saturate(1.08) !important;
+    border-color: #ffbd82 !important;
+    box-shadow: 0 38px 90px #000f, 0 0 0 1px #ff9a5caa, 0 0 55px #ff6b2566 !important;
+  }
+}
