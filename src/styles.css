@@ -1632,3 +1632,24 @@ body:before{
     transform:translateY(0) !important;
   }
 }
+
+
+/* Banner: somente a janela controlada pelo estado pode ganhar destaque.
+   Evita que o :hover do CSS dispute com a janela que recebeu o ponteiro. */
+@media (hover: hover) and (pointer: fine) {
+  .neo-hero-scene > .neo-window:hover:not(.neo-window-focused) {
+    z-index: auto !important;
+    transform: revert !important;
+    box-shadow: 0 35px 90px #000c, 0 0 45px #2c74d51c !important;
+  }
+  .neo-hero-scene > .neo-window:hover:not(.neo-window-focused) .neo-window-demo-button {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  .neo-hero-scene > .neo-window.neo-window-focused {
+    z-index: 20 !important;
+    transform: translate3d(0,-12px,100px) rotateX(0) rotateY(0) scale(1.06) !important;
+    box-shadow: 0 48px 110px #000e, 0 0 55px #448dff65 !important;
+  }
+}
