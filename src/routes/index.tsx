@@ -3,6 +3,11 @@ import urbanGaragePhoto from "../../20261215_113340.jpg";
 import bellaDonnaPhoto from "../../20261215_113351.jpg";
 import primeFitPhoto from "../../20261215_131445.jpg";
 import doceEncantoPhoto from "../../20261215_131502.jpg";
+import catalogPhoto1 from "../../20261215_214111.jpg";
+import catalogPhoto2 from "../../20261215_214125.jpg";
+import catalogPhoto3 from "../../20261215_214139.jpg";
+import catalogPhoto4 from "../../20261215_214217.jpg";
+import catalogPhoto5 from "../../20261215_214232.jpg";
 import { useEffect, useState } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X, Sparkles, Layers3, MousePointer2, Gauge, Smartphone, Monitor, Tablet, Code2, Zap, Check, MessageCircle, Play, Globe2, MoveUpRight, ShieldCheck, Palette, Rocket, ChevronRight } from "lucide-react";
 
@@ -19,6 +24,11 @@ const projects = [
   { name:"Bella Donna Studio", type:"SALÃO DE BELEZA", tag:"BELEZA & BEM-ESTAR", photo:bellaDonnaPhoto, headline:"SUA BELEZA, SUA ESSÊNCIA.", copy:"Momentos de cuidado, beleza e autoestima em um só lugar.", accent:"#c8a56b" },
   { name:"PrimeFit Academia", type:"ACADEMIA", tag:"FITNESS & PERFORMANCE", photo:primeFitPhoto, headline:"SUPERE SEUS LIMITES. CONSTRUA SUA MELHOR VERSÃO.", copy:"Treinamento, disciplina e evolução em uma experiência digital de alto impacto.", accent:"#ed1c2e" },
   { name:"Doce Encanto", type:"CONFEITARIA ARTESANAL", tag:"GASTRONOMIA & DOCES", photo:doceEncantoPhoto, headline:"PEQUENOS PRAZERES. GRANDES MOMENTOS.", copy:"Doces artesanais, carinho em cada detalhe e uma vitrine feita para despertar desejo.", accent:"#9a4f2e" },
+  { name:"Novo Projeto 01", type:"PROJETO EM DESTAQUE", tag:"PORTFÓLIO", photo:catalogPhoto1, headline:"UMA NOVA EXPERIÊNCIA DIGITAL.", copy:"Um projeto selecionado para mostrar possibilidades de design e presença digital.", accent:"#f4a261" },
+  { name:"Novo Projeto 02", type:"PROJETO EM DESTAQUE", tag:"PORTFÓLIO", photo:catalogPhoto2, headline:"DESIGN QUE VALORIZA SUA MARCA.", copy:"Uma vitrine visual para inspirar a próxima experiência digital do seu negócio.", accent:"#d7f04b" },
+  { name:"Novo Projeto 03", type:"PROJETO EM DESTAQUE", tag:"PORTFÓLIO", photo:catalogPhoto3, headline:"SUA MARCA EM OUTRO NÍVEL.", copy:"Um conceito visual que combina personalidade, criatividade e tecnologia.", accent:"#d3b58d" },
+  { name:"Novo Projeto 04", type:"PROJETO EM DESTAQUE", tag:"PORTFÓLIO", photo:catalogPhoto4, headline:"PRESENÇA DIGITAL COM IMPACTO.", copy:"Mais uma referência visual adicionada à coleção de projetos da PRO SITES.", accent:"#b6d7e8" },
+  { name:"Novo Projeto 05", type:"PROJETO EM DESTAQUE", tag:"PORTFÓLIO", photo:catalogPhoto5, headline:"IDEIAS QUE GANHAM VIDA.", copy:"Explore esta referência e imagine uma experiência personalizada para sua empresa.", accent:"#c8a56b" },
 ];
 
 const catalogProjects = [...projects].sort((a,b) => {
