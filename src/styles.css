@@ -2365,3 +2365,61 @@ body:before{
     translate: none !important;
   }
 }
+
+
+/* PROSITES — carrossel orbital 3D Coverflow acima do catálogo */
+.neo-orbital-showcase{position:relative;isolation:isolate;overflow:hidden;padding:92px 5vw 74px;background:radial-gradient(ellipse at 50% 48%,#12334c66 0%,#0b1525 42%,#070b12 78%);border-top:1px solid #ffffff0d;border-bottom:1px solid #ffffff0d}
+.neo-orbital-heading{position:relative;z-index:2;max-width:1200px;margin:0 auto 12px;display:flex;align-items:end;justify-content:space-between;gap:24px}
+.neo-orbital-heading small{display:block;color:#65c9ff;font-size:10px;letter-spacing:.22em;font-weight:800;margin-bottom:14px}
+.neo-orbital-heading h2{font-size:clamp(27px,4vw,48px);line-height:.98;letter-spacing:-.055em;margin:0;font-weight:900;color:#f5f8fc}
+.neo-orbital-heading h2 span{color:#55bfff}
+.neo-orbital-heading p{max-width:320px;color:#9eacbc;font-size:13px;line-height:1.65;margin:0 0 3px}
+.neo-orbital-stage{position:relative;max-width:1180px;height:410px;margin:0 auto;perspective:1300px;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+.neo-orbital-halo{position:absolute;width:min(72vw,780px);height:250px;left:50%;top:51%;transform:translate(-50%,-50%);border:1px solid #54bfff24;border-radius:50%;box-shadow:0 0 90px #1689d522,inset 0 0 60px #1689d510;pointer-events:none}
+.neo-orbital-track{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.neo-orbital-card{position:absolute;left:50%;top:50%;width:clamp(220px,27vw,330px);height:clamp(265px,29vw,340px);padding:0;overflow:hidden;border:1px solid #ffffff24;border-radius:18px;background:#101a29;box-shadow:0 28px 65px #0009;cursor:pointer;transform-style:preserve-3d;transition:transform .72s cubic-bezier(.2,.75,.2,1),opacity .55s ease,filter .55s ease,box-shadow .55s ease;backface-visibility:hidden}
+.neo-orbital-image{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .7s ease}
+.neo-orbital-card-info{position:absolute;inset:auto 0 0;padding:28px 22px 20px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:7px;color:#fff}
+.neo-orbital-card-info small{font-size:9px;letter-spacing:.16em;color:#9edfff;font-weight:800}
+.neo-orbital-card-info b{font-size:clamp(17px,2vw,23px);letter-spacing:-.035em}
+.neo-orbital-card-info i{font-size:9px;font-style:normal;font-weight:900;letter-spacing:.13em;color:#66c8ff;margin-top:5px}
+.neo-orbital-card:hover .neo-orbital-image{transform:scale(1.055)}
+.neo-orbital-distance-0{z-index:5;opacity:1;filter:none;transform:translate(-50%,-50%) translateZ(100px) scale(1.04);border-color:#61c8ffb0;box-shadow:0 28px 85px #008bd54a,0 0 0 1px #5fc8ff35}
+.neo-orbital-distance-1{z-index:4;opacity:.84;filter:saturate(.8);transform:translate(24%,-50%) rotateY(-34deg) translateZ(-100px) scale(.84)}
+.neo-orbital-distance--1{z-index:4;opacity:.84;filter:saturate(.8);transform:translate(-124%,-50%) rotateY(34deg) translateZ(-100px) scale(.84)}
+.neo-orbital-distance-2{z-index:2;opacity:.48;filter:saturate(.65);transform:translate(91%,-50%) rotateY(-43deg) translateZ(-240px) scale(.68)}
+.neo-orbital-distance--2{z-index:2;opacity:.48;filter:saturate(.65);transform:translate(-191%,-50%) rotateY(43deg) translateZ(-240px) scale(.68)}
+.neo-orbital-arrow{position:absolute;z-index:8;top:50%;width:46px;height:46px;border-radius:50%;border:1px solid #70caff65;background:#071421d9;color:#a8e2ff;display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .2s}
+.neo-orbital-arrow:hover{background:#147db2;transform:scale(1.08)}
+.neo-orbital-prev{left:2%;transform:translateY(-50%) rotate(90deg)}
+.neo-orbital-next{right:2%;transform:translateY(-50%) rotate(-90deg)}
+.neo-orbital-prev:hover{transform:translateY(-50%) rotate(90deg) scale(1.08)}
+.neo-orbital-next:hover{transform:translateY(-50%) rotate(-90deg) scale(1.08)}
+.neo-orbital-counter{position:absolute;z-index:7;bottom:8px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.14em;color:#7f91a5}
+.neo-orbital-counter b{color:#65c9ff;font-size:15px}
+.neo-orbital-hint{display:flex;justify-content:center;align-items:center;gap:9px;color:#7f93a8;font-size:9px;font-weight:800;letter-spacing:.16em;margin-top:5px}
+.neo-orbital-hint span{width:6px;height:6px;border-radius:50%;background:#58c5ff;box-shadow:0 0 12px #58c5ff}
+@media(max-width:760px){
+.neo-orbital-showcase{padding:62px 14px 48px}
+.neo-orbital-heading{display:block;text-align:center;margin-bottom:4px}
+.neo-orbital-heading small{font-size:9px;margin-bottom:11px}
+.neo-orbital-heading h2{font-size:clamp(26px,8vw,38px)}
+.neo-orbital-heading p{font-size:11px;margin:12px auto 0;max-width:290px}
+.neo-orbital-stage{height:330px;margin-top:0;perspective:950px}
+.neo-orbital-halo{width:94%;height:190px}
+.neo-orbital-card{width:min(62vw,250px);height:250px;border-radius:15px}
+.neo-orbital-distance-0{transform:translate(-50%,-50%) translateZ(65px) scale(1)}
+.neo-orbital-distance-1{transform:translate(20%,-50%) rotateY(-32deg) translateZ(-70px) scale(.76)}
+.neo-orbital-distance--1{transform:translate(-120%,-50%) rotateY(32deg) translateZ(-70px) scale(.76)}
+.neo-orbital-distance-2,.neo-orbital-distance--2{opacity:0;pointer-events:none}
+.neo-orbital-card-info{padding:22px 16px 16px}
+.neo-orbital-card-info b{font-size:18px}
+.neo-orbital-arrow{width:36px;height:36px;top:auto;bottom:4px}
+.neo-orbital-prev{left:calc(50% - 68px);transform:rotate(90deg)}
+.neo-orbital-next{right:calc(50% - 68px);transform:rotate(-90deg)}
+.neo-orbital-prev:hover{transform:rotate(90deg) scale(1.06)}
+.neo-orbital-next:hover{transform:rotate(-90deg) scale(1.06)}
+.neo-orbital-counter{bottom:15px;font-size:9px}
+.neo-orbital-hint{font-size:8px;margin-top:7px}
+}
+@media(prefers-reduced-motion:reduce){.neo-orbital-card,.neo-orbital-image,.neo-orbital-arrow{transition:none!important}}
