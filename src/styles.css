@@ -2311,3 +2311,57 @@ body:before{
     animation-play-state: paused !important;
   }
 }
+
+
+/* MOTOR ÚNICO DAS VITRINES — elimina animações antigas concorrentes.
+   Anima somente a propriedade translate (sem margens ou recálculo de layout). */
+@keyframes neo-window-float-final {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -6px; }
+}
+@keyframes neo-window-float-final-left {
+  0%, 100% { translate: 0 0; }
+  50% { translate: -3px -5px; }
+}
+@keyframes neo-window-float-final-right {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 3px -5px; }
+}
+.neo-hero-scene > .neo-window {
+  animation: neo-window-float-final 16s ease-in-out infinite !important;
+  will-change: auto !important;
+  backface-visibility: hidden;
+}
+.neo-hero-scene > .neo-window-0 {
+  animation-name: neo-window-float-final !important;
+  animation-duration: 17s !important;
+}
+.neo-hero-scene > .neo-window-1,
+.neo-hero-scene > .neo-window-3 {
+  animation-name: neo-window-float-final-left !important;
+  animation-duration: 18s !important;
+}
+.neo-hero-scene > .neo-window-2,
+.neo-hero-scene > .neo-window-4 {
+  animation-name: neo-window-float-final-right !important;
+  animation-duration: 19s !important;
+}
+.neo-hero-scene > .neo-window.neo-window-focused {
+  animation-play-state: paused !important;
+}
+@media (max-width: 760px) {
+  .neo-hero-scene > .neo-window {
+    animation-duration: 20s !important;
+  }
+  .neo-hero-scene > .neo-window-0 { animation-duration: 21s !important; }
+  .neo-hero-scene > .neo-window-1,
+  .neo-hero-scene > .neo-window-3 { animation-duration: 22s !important; }
+  .neo-hero-scene > .neo-window-2,
+  .neo-hero-scene > .neo-window-4 { animation-duration: 23s !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .neo-hero-scene > .neo-window {
+    animation: none !important;
+    translate: none !important;
+  }
+}
