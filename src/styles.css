@@ -2265,3 +2265,24 @@ body:before{
 @media (prefers-reduced-motion: reduce) {
   .neo-hero-scene > .neo-window { animation: none !important; translate: none !important; }
 }
+
+/* Mantém as prévias do catálogo exatamente preenchidas nos cards. */
+.neo-project-visual > img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.neo-project-card:not(.neo-project-0) .neo-project-visual::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #05080e15 0%, #05080e05 30%, #05080edb 100%);
+}
+.neo-project-open { z-index: 3; }
