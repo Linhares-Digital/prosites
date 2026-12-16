@@ -2286,3 +2286,28 @@ body:before{
   background: linear-gradient(180deg, #05080e15 0%, #05080e05 30%, #05080edb 100%);
 }
 .neo-project-open { z-index: 3; }
+
+
+/* Ajuste fino exclusivo para celulares: movimento mais curto, lento e estável.
+   Mantém posições, tamanhos, cores, brilho e destaque visual das cinco vitrines. */
+@keyframes neo-mobile-cloud-gentle {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -3px; }
+}
+@media (max-width: 760px) {
+  .neo-hero-scene > .neo-window {
+    animation-name: neo-mobile-cloud-gentle !important;
+    animation-duration: 24s !important;
+    animation-timing-function: ease-in-out !important;
+    animation-iteration-count: infinite !important;
+    will-change: auto !important;
+  }
+  .neo-hero-scene > .neo-window-0 { animation-duration: 26s !important; }
+  .neo-hero-scene > .neo-window-1 { animation-duration: 23s !important; }
+  .neo-hero-scene > .neo-window-2 { animation-duration: 25s !important; }
+  .neo-hero-scene > .neo-window-3 { animation-duration: 27s !important; }
+  .neo-hero-scene > .neo-window-4 { animation-duration: 24s !important; }
+  .neo-hero-scene > .neo-window.neo-window-focused {
+    animation-play-state: paused !important;
+  }
+}
