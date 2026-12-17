@@ -3,6 +3,7 @@ import "./lib/error-capture";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { handleOwnerSalesApi } from "./lib/owner-sales-api";
+import { handleCustomerApi } from "./lib/customer-api";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -44,6 +45,8 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const customerApiResponse = await handleCustomerApi(request, env);
+      if (customerApiResponse) return customerApiResponse;
       const apiResponse = await handleOwnerSalesApi(request, env);
       if (apiResponse) return apiResponse;
       const handler = await getServerEntry();
