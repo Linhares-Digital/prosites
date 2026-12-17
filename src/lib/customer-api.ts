@@ -4,7 +4,9 @@ type D1Database = { prepare(sql: string): D1Statement };
 type Env = {
   DB?: D1Database;
   MP_TEST_CLIENT_ID?: string;
+  MP_OAUTH_CLIENT_ID?: string;
   MP_TEST_CLIENT_SECRET?: string;
+  MP_OAUTH_CLIENT_SECRET?: string;
   MP_CLIENT_ID?: string;
   MP_CLIENT_SECRET?: string;
   TOKEN_ENCRYPTION_KEY?: string;
@@ -111,8 +113,8 @@ async function sessionCustomer(request: Request, env: Env) {
 }
 function credentials(env: Env) {
   const test = env.MP_ENV !== "production";
-  const clientId = test ? env.MP_TEST_CLIENT_ID : env.MP_CLIENT_ID;
-  const clientSecret = test ? env.MP_TEST_CLIENT_SECRET : env.MP_CLIENT_SECRET;
+  const clientId = (test ? env.MP_TEST_CLIENT_ID : env.MP_CLIENT_ID) || env.MP_OAUTH_CLIENT_ID;
+  const clientSecret = (test ? env.MP_TEST_CLIENT_SECRET : env.MP_CLIENT_SECRET) || env.MP_OAUTH_CLIENT_SECRET;
   if (!clientId || !clientSecret) throw new Error(test ? "Credenciais de teste do Mercado Pago ainda não estão configuradas no Worker." : "Credenciais de produção do Mercado Pago ainda não estão configuradas no Worker.");
   return { clientId, clientSecret };
 }
