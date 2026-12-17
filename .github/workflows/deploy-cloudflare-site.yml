@@ -64,6 +64,20 @@ jobs:
           printf %s "$MP_TEST_CLIENT_ID" | bunx wrangler@4 secret put MP_TEST_CLIENT_ID
           printf %s "$MP_TEST_CLIENT_SECRET" | bunx wrangler@4 secret put MP_TEST_CLIENT_SECRET
           printf %s "$TOKEN_ENCRYPTION_KEY" | bunx wrangler@4 secret put TOKEN_ENCRYPTION_KEY
+      - name: Configure owner sales secrets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          OWNER_ADMIN_EMAIL: ${{ secrets.OWNER_ADMIN_EMAIL }}
+          OWNER_ADMIN_PASSWORD: ${{ secrets.OWNER_ADMIN_PASSWORD }}
+          MP_ACCESS_TOKEN: ${{ secrets.MP_ACCESS_TOKEN }}
+          MP_WEBHOOK_SECRET: ${{ secrets.MP_WEBHOOK_SECRET }}
+        run: |
+          set -euo pipefail
+          for name in OWNER_ADMIN_EMAIL OWNER_ADMIN_PASSWORD MP_ACCESS_TOKEN MP_WEBHOOK_SECRET; do
+            value="$(printenv "$name")"
+            if [ -n "$value" ]; then printf %s "$value" | bunx wrangler@4 secret put "$name"; fi
+          done
       - name: Build for Cloudflare
         run: bun run build
       - name: Deploy Cloudflare Worker
