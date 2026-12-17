@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect,useState,type FormEvent } from "react";
 export const Route=createFileRoute("/painel")({component:Painel});
-type MpStatus={connected:boolean;status:string;account:string|null};\ntype Order={id:string;customer_name:string;customer_email:string;customer_phone:string;plan_name:string;amount_cents:number;status:string;checkout_url:string|null;mp_payment_id:string|null;payer_email:string|null;payment_method:string|null;created_at:string};
+type MpStatus={connected:boolean;status:string;account:string|null};
+type Order={id:string;customer_name:string;customer_email:string;customer_phone:string;plan_name:string;amount_cents:number;status:string;checkout_url:string|null;mp_payment_id:string|null;payer_email:string|null;payment_method:string|null;created_at:string};
 async function api(path:string,method="GET",data?:Record<string,string>){const r=await fetch(path,{method,credentials:"same-origin",headers:data?{"content-type":"application/json"}:undefined,body:data?JSON.stringify(data):undefined});const d=await r.json();if(!r.ok)throw new Error(d.error||"Falha na solicitação.");return d}
 const card={background:"#101722",border:"1px solid #29384b",borderRadius:18,padding:22} as const;
 const field={display:"block",width:"100%",boxSizing:"border-box" as const,padding:13,marginTop:7,borderRadius:10,border:"1px solid #34445a",background:"#080e17",color:"white",fontSize:15} as const;
