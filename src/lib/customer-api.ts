@@ -184,6 +184,7 @@ export async function handleCustomerApi(request: Request, rawEnv: unknown): Prom
       authorize.searchParams.set("client_id", clientId);
       authorize.searchParams.set("response_type", "code");
       authorize.searchParams.set("platform_id", "mp");
+      authorize.searchParams.set("scope", "offline_access");
       authorize.searchParams.set("state", state);
       authorize.searchParams.set("redirect_uri", redirectUri(request, env));
       return json({ url: authorize.toString() });
@@ -224,7 +225,7 @@ export async function handleCustomerApi(request: Request, rawEnv: unknown): Prom
       const tokenResponse = await fetch("https://api.mercadopago.com/oauth/token", {
         method: "POST",
         headers: { "content-type": "application/json", accept: "application/json" },
-        body: JSON.stringify({ client_id: clientId, client_secret: clientSecret, grant_type: "authorization_code", code, redirect_uri: redirectUri(request, env) }),
+        body: JSON.stringify({ client_id: clientId, client_secret: clientSecret, grant_type: "authorization_code", code, redirect_uri: redirectUri(request, env), ...(env.MP_ENV !== "production" ? { test_token: "true" } : {}) }),
       });
       const tokenData = await tokenResponse.json() as { access_token?: string; refresh_token?: string; user_id?: number | string; public_key?: string; expires_in?: number; scope?: string; error?: string };
       if (!tokenResponse.ok || !tokenData.access_token || !tokenData.refresh_token) throw new Error(tokenData.error || "O Mercado Pago não autorizou a conexão.");
