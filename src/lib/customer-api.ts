@@ -33,7 +33,12 @@ const cookie = (value: string, maxAge: number) =>
 const clearCookie = () => `${SESSION_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
 const sameOrigin = (request: Request) => {
   const origin = request.headers.get("origin");
-  return !origin || new URL(origin).host === new URL(request.url).host;
+  const referer = request.headers.get("referer");
+  try {
+    if (origin) return new URL(origin).origin === new URL(request.url).origin;
+    if (referer) return new URL(referer).origin === new URL(request.url).origin;
+  } catch { return false; }
+  return false;
 };
 const body = async (request: Request) => {
   try { return await request.json() as Record<string, unknown>; } catch { return {}; }
@@ -60,17 +65,46 @@ async function encryptionKey(env: Env) {
   if (!secret || encoder.encode(secret).length !== 32) throw new Error("TOKEN_ENCRYPTION_KEY precisa ter exatamente 32 bytes UTF-8.");
   return crypto.subtle.importKey("raw", encoder.encode(secret), "AES-GCM", false, ["encrypt", "decrypt"]);
 }
+const toB64 = (v: Uint8Array) => btoa(String.fromCharCode(...v));
+const fromB64 = (value: string) => Uint8Array.from(atob(value), (c) => c.charCodeAt(0));
 async function encryptToken(value: string, env: Env) {
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const encrypted = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await encryptionKey(env), encoder.encode(value));
-  const bytes = new Uint8Array(encrypted);
-  const toB64 = (v: Uint8Array) => btoa(String.fromCharCode(...v));
-  return `${toB64(iv)}.${toB64(bytes)}`;
+  return `${toB64(iv)}.${toB64(new Uint8Array(encrypted))}`;
+}
+async function decryptToken(value: string, env: Env) {
+  const [ivText, encryptedText] = value.split(".");
+  if (!ivText || !encryptedText) throw new Error("Token armazenado em formato inválido.");
+  const decrypted = await crypto.subtle.decrypt({ name: "AES-GCM", iv: fromB64(ivText) }, await encryptionKey(env), fromB64(encryptedText));
+  return new TextDecoder().decode(decrypted);
+}
+async function refreshCustomerToken(db: D1Database, customerId: string, env: Env) {
+  const row = await db.prepare("SELECT refresh_token_ciphertext FROM provider_connections WHERE customer_id=? AND provider='mercadopago' AND status='connected' LIMIT 1")
+    .bind(customerId).first<{ refresh_token_ciphertext: string }>();
+  if (!row) throw new Error("Conecte sua conta Mercado Pago primeiro.");
+  const { clientId, clientSecret } = credentials(env);
+  const refreshToken = await decryptToken(row.refresh_token_ciphertext, env);
+  const response = await fetch("https://api.mercadopago.com/oauth/token", {
+    method: "POST",
+    headers: { "content-type": "application/json", accept: "application/json" },
+    body: JSON.stringify({ client_id: clientId, client_secret: clientSecret, grant_type: "refresh_token", refresh_token: refreshToken }),
+  });
+  const data = await response.json() as { access_token?: string; refresh_token?: string; public_key?: string; user_id?: string | number; expires_in?: number; scope?: string; error?: string };
+  if (!response.ok || !data.access_token || !data.refresh_token) {
+    await db.prepare("UPDATE provider_connections SET status='reauthorization_required', updated_at=? WHERE customer_id=? AND provider='mercadopago'")
+      .bind(new Date().toISOString(), customerId).run();
+    throw new Error("Não foi possível renovar a autorização. Reconecte sua conta Mercado Pago.");
+  }
+  const now = new Date().toISOString();
+  await db.prepare("UPDATE provider_connections SET access_token_ciphertext=?, refresh_token_ciphertext=?, external_public_key=COALESCE(?, external_public_key), token_expires_at=?, scopes=COALESCE(?, scopes), status='connected', updated_at=? WHERE customer_id=? AND provider='mercadopago'")
+    .bind(await encryptToken(data.access_token, env), await encryptToken(data.refresh_token, env), data.public_key ?? null, new Date(Date.now() + (data.expires_in ?? 21600) * 1000).toISOString(), data.scope ?? null, now, customerId).run();
+  return data.access_token;
 }
 async function sessionCustomer(request: Request, env: Env) {
   const token = cookieValue(request, SESSION_COOKIE);
   if (!token || !env.DB) return null;
-  const tokenHash = await sha256(decodeURIComponent(token));
+  let decodedToken = ""; try { decodedToken = decodeURIComponent(token); } catch { return null; }
+  const tokenHash = await sha256(decodedToken);
   const row = await env.DB.prepare("SELECT c.id, c.name, c.email, c.plan FROM customer_sessions s JOIN customers c ON c.id=s.customer_id WHERE s.token_hash=? AND s.expires_at > ? LIMIT 1")
     .bind(tokenHash, new Date().toISOString()).first<{ id: string; name: string; email: string; plan: string | null }>();
   return row ?? null;
@@ -126,7 +160,7 @@ export async function handleCustomerApi(request: Request, rawEnv: unknown): Prom
 
   if (url.pathname === "/api/customer/logout" && request.method === "POST") {
     const token = cookieValue(request, SESSION_COOKIE);
-    if (token) await db.prepare("DELETE FROM customer_sessions WHERE token_hash=?").bind(await sha256(decodeURIComponent(token))).run();
+    if (token) { try { await db.prepare("DELETE FROM customer_sessions WHERE token_hash=?").bind(await sha256(decodeURIComponent(token))).run(); } catch { /* malformed cookie: clear it anyway */ } }
     return json({ ok: true }, 200, { "set-cookie": clearCookie() });
   }
 
@@ -155,6 +189,17 @@ export async function handleCustomerApi(request: Request, rawEnv: unknown): Prom
       return json({ url: authorize.toString() });
     } catch (error) {
       return json({ error: error instanceof Error ? error.message : "Não foi possível iniciar a conexão." }, 503);
+    }
+  }
+
+  if (url.pathname === "/api/customer/refresh-mercadopago" && request.method === "POST") {
+    const customer = await sessionCustomer(request, env);
+    if (!customer) return json({ error: "Faça login para continuar." }, 401);
+    try {
+      await refreshCustomerToken(db, customer.id, env);
+      return json({ ok: true, message: "Autorização renovada com segurança." });
+    } catch (error) {
+      return json({ error: error instanceof Error ? error.message : "Falha ao renovar a autorização." }, 409);
     }
   }
 
