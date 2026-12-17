@@ -58,6 +58,9 @@ jobs:
           MP_OAUTH_CLIENT_SECRET: ${{ secrets.MP_OAUTH_CLIENT_SECRET }}
           TOKEN_ENCRYPTION_KEY: ${{ secrets.TOKEN_ENCRYPTION_KEY }}
           MP_WEBHOOK_SECRET: ${{ secrets.MP_WEBHOOK_SECRET }}
+          MP_ENV: ${{ vars.MP_ENV || 'test' }}
+          MP_REDIRECT_URI: https://prosites.yurilinharespz.workers.dev/api/customer/mercadopago/callback
+          MP_OWNER_REDIRECT_URI: https://prosites.yurilinharespz.workers.dev/api/mercadopago/callback
         run: |
           set -euo pipefail
           for name in OWNER_ADMIN_EMAIL OWNER_ADMIN_PASSWORD MP_OAUTH_CLIENT_ID MP_OAUTH_CLIENT_SECRET TOKEN_ENCRYPTION_KEY; do
@@ -65,6 +68,10 @@ jobs:
             test -n "$value" || (echo "::error::Missing required secret $name" && exit 1)
             printf %s "$value" | bunx wrangler@4 secret put "$name"
           done
+          case "$MP_ENV" in test|production) ;; *) echo "::error::MP_ENV must be test or production" && exit 1 ;; esac
+          printf %s "$MP_ENV" | bunx wrangler@4 secret put MP_ENV
+          printf %s "$MP_REDIRECT_URI" | bunx wrangler@4 secret put MP_REDIRECT_URI
+          printf %s "$MP_OWNER_REDIRECT_URI" | bunx wrangler@4 secret put MP_OWNER_REDIRECT_URI
           if [ -n "${MP_WEBHOOK_SECRET:-}" ]; then
             printf %s "$MP_WEBHOOK_SECRET" | bunx wrangler@4 secret put MP_WEBHOOK_SECRET
           fi
