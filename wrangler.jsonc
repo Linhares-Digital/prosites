@@ -2,10 +2,14 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "prosites",
   "compatibility_date": "2026-12-16",
-  "compatibility_flags": [
-    "nodejs_compat"
-  ],
-  "observability": {
-    "enabled": true
-  }
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "pro-sites-db",
+      "database_id": "a7f95225-4cea-422d-9cfd-58dec727e873",
+      "migrations_dir": "migrations"
+    }
+  ]
 }
