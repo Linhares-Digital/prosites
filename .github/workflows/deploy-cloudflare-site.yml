@@ -48,6 +48,22 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: bunx wrangler@4 d1 migrations apply pro-sites-db --remote
+      - name: Configure Worker runtime secrets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          MP_TEST_CLIENT_ID: ${{ secrets.MP_TEST_CLIENT_ID }}
+          MP_TEST_CLIENT_SECRET: ${{ secrets.MP_TEST_CLIENT_SECRET }}
+          TOKEN_ENCRYPTION_KEY: ${{ secrets.TOKEN_ENCRYPTION_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "$MP_TEST_CLIENT_ID" || (echo "::error::Missing MP_TEST_CLIENT_ID" && exit 1)
+          test -n "$MP_TEST_CLIENT_SECRET" || (echo "::error::Missing MP_TEST_CLIENT_SECRET" && exit 1)
+          test -n "$TOKEN_ENCRYPTION_KEY" || (echo "::error::Missing TOKEN_ENCRYPTION_KEY" && exit 1)
+          test "$(printf %s "$TOKEN_ENCRYPTION_KEY" | wc -c)" -eq 32 || (echo "::error::TOKEN_ENCRYPTION_KEY must be exactly 32 UTF-8 bytes" && exit 1)
+          printf %s "$MP_TEST_CLIENT_ID" | bunx wrangler@4 secret put MP_TEST_CLIENT_ID
+          printf %s "$MP_TEST_CLIENT_SECRET" | bunx wrangler@4 secret put MP_TEST_CLIENT_SECRET
+          printf %s "$TOKEN_ENCRYPTION_KEY" | bunx wrangler@4 secret put TOKEN_ENCRYPTION_KEY
       - name: Build for Cloudflare
         run: bun run build
       - name: Deploy Cloudflare Worker
