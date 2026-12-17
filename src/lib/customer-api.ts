@@ -116,7 +116,7 @@ function credentials(env: Env) {
   if (!clientId || !clientSecret) throw new Error(test ? "Credenciais de teste do Mercado Pago ainda não estão configuradas no Worker." : "Credenciais de produção do Mercado Pago ainda não estão configuradas no Worker.");
   return { clientId, clientSecret };
 }
-const redirectUri = (request: Request, env: Env) => env.MP_REDIRECT_URI || new URL("/api/mercadopago/callback", request.url).toString();
+const redirectUri = (request: Request, env: Env) => env.MP_REDIRECT_URI || new URL("/api/customer/mercadopago/callback", request.url).toString();
 async function issueSession(db: D1Database, customerId: string) {
   const token = randomId(32);
   const expiresAt = new Date(Date.now() + SESSION_DAYS * 86400000).toISOString();
@@ -126,7 +126,7 @@ async function issueSession(db: D1Database, customerId: string) {
 }
 export async function handleCustomerApi(request: Request, rawEnv: unknown): Promise<Response | null> {
   const url = new URL(request.url);
-  if (!url.pathname.startsWith("/api/customer/") && url.pathname !== "/api/mercadopago/callback") return null;
+  if (!url.pathname.startsWith("/api/customer/") && url.pathname !== "/api/customer/mercadopago/callback") return null;
   const env = (rawEnv ?? {}) as Env;
   const db = env.DB;
   if (!db) return json({ error: "Banco D1 não está conectado ao Worker." }, 503);
@@ -211,7 +211,7 @@ export async function handleCustomerApi(request: Request, rawEnv: unknown): Prom
     return json({ ok: true });
   }
 
-  if (url.pathname === "/api/mercadopago/callback" && request.method === "GET") {
+  if (url.pathname === "/api/customer/mercadopago/callback" && request.method === "GET") {
     const code = url.searchParams.get("code");
     const state = url.searchParams.get("state");
     if (!code || !state) return Response.redirect(new URL("/painel?mp=error", url), 302);
