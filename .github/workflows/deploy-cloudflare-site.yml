@@ -58,7 +58,7 @@ jobs:
           MP_WEBHOOK_SECRET: ${{ secrets.MP_WEBHOOK_SECRET }}
         run: |
           set -euo pipefail
-          for name in OWNER_ADMIN_EMAIL OWNER_ADMIN_PASSWORD MP_OAUTH_CLIENT_ID MP_OAUTH_CLIENT_SECRET MP_REDIRECT_URI TOKEN_ENCRYPTION_KEY MP_WEBHOOK_SECRET; do
+          for name in OWNER_ADMIN_EMAIL OWNER_ADMIN_PASSWORD MP_OAUTH_CLIENT_ID MP_OAUTH_CLIENT_SECRET TOKEN_ENCRYPTION_KEY; do
             value="$(printenv "$name")"
             test -n "$value" || (echo "::error::Missing required secret $name" && exit 1)
             printf %s "$value" | bunx wrangler@4 secret put "$name"
