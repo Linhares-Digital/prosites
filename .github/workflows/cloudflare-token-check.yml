@@ -26,3 +26,4 @@ jobs:
           curl --fail-with-body --silent --show-error \
             -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
             "https://api.cloudflare.com/client/v4/user/tokens/verify"
+# Trigger fresh registration and token validation.
