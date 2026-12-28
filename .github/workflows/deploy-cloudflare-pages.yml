@@ -1,3 +1,4 @@
+# Deployment check: single production Pages workflow.
 name: Deploy PRO SITES to Cloudflare Pages
 
 on:
@@ -24,17 +25,14 @@ jobs:
 
       - name: Install Bun
         uses: oven-sh/setup-bun@v2
-
       - name: Install dependencies
         run: bun install --frozen-lockfile
-
       - name: Build for Cloudflare Pages
         run: bun run build
         env:
           NITRO_PRESET: cloudflare_pages
-
       - name: Deploy production to https://prosites.pages.dev
-        run: bunx wrangler pages deploy dist --project-name=prosites --branch=main
+        run: bunx wrangler@4 pages deploy dist --project-name=prosites --branch=main
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
