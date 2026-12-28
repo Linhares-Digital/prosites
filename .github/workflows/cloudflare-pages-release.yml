@@ -1,3 +1,4 @@
+# Trigger fresh deployment after Cloudflare credential update.
 name: PRO SITES Cloudflare Pages Release
 
 on:
