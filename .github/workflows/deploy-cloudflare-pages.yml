@@ -9,6 +9,7 @@ on:
 permissions:
   contents: read
 
+# Production deployment to Cloudflare Pages.
 concurrency:
   group: prosites-cloudflare-pages-production
   cancel-in-progress: true
